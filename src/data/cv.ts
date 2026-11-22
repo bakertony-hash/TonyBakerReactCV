@@ -54,6 +54,7 @@ export const expertise: ExpertiseCategory[] = [
     summary: "Production-minded AI adoption, agent workflows and RAG systems.",
     items: [
       "Agentic workflows",
+      "Model evaluation and confidence thresholds",
       "RAG Systems",
       "Vector Databases",
       "Custom Agents",
@@ -84,6 +85,7 @@ export const expertise: ExpertiseCategory[] = [
     label: "Languages & Frameworks",
     summary: "Commercial software delivery across modern and legacy systems.",
     items: [
+      "Python",
       "C#",
       ".NET",
       "TypeScript",
@@ -101,6 +103,9 @@ export const expertise: ExpertiseCategory[] = [
     items: [
       "Kubernetes",
       "Azure",
+      "Azure Functions",
+      "Microsoft Graph",
+      "Entra ID managed identity",
       "AWS",
       "Azure DevOps",
       "CI/CD pipelines",

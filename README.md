@@ -239,6 +239,8 @@ To update the CV content, edit:
 src/data/cv.ts
 ```
 
+Update the shared `expertise` list for Engineering Capabilities in both layouts. Keep project-specific implementation details and measured outcomes in the experience timeline or impact highlights.
+
 To change layout, styling, theme colors, or responsive behavior, edit:
 
 ```text
