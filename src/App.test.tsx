@@ -326,7 +326,8 @@ describe("App", () => {
       screen.getByRole("heading", { level: 1, name: profile.name }),
     ).toBeInTheDocument();
     expect(screen.getByText(profile.title)).toBeInTheDocument();
-    expect(screen.getByText(profile.location)).toBeInTheDocument();
+    const overview = screen.getByRole("region", { name: profile.name });
+    expect(within(overview).getByText(profile.location)).toBeInTheDocument();
 
     const heroSummaries = container.querySelectorAll(".hero-copy .hero-summary");
     expect(heroSummaries).toHaveLength(2);
@@ -357,7 +358,13 @@ describe("App", () => {
     const timelineDetail = container.querySelector(".timeline-grid > .timeline-detail");
 
     expect(timelineDetail).not.toBeNull();
-    expect(within(timelineDetail as HTMLElement).getByText(timeline[0].focus)).toBeInTheDocument();
+    const detail = within(timelineDetail as HTMLElement);
+    expect(detail.getByText("AI New Zealand")).toBeInTheDocument();
+    expect(
+      detail.getByRole("heading", { name: "Independent Contractor" }),
+    ).toBeInTheDocument();
+    expect(detail.getByText(/99\.5% of proposed forwards/)).toBeInTheDocument();
+    expect(detail.queryByRole("img", { name: "Earlier career badge" })).not.toBeInTheDocument();
 
     const targetEntry = timeline.find((entry) => entry.id === "tesla-europe");
     expect(targetEntry).toBeDefined();
@@ -539,7 +546,8 @@ describe("App", () => {
     }
   });
 
-  it("renders company logos for the interactive timeline", () => {
+  it("renders company logos for the interactive timeline", async () => {
+    const user = userEvent.setup();
     const { container } = render(<App />);
     const logoEntries = [
       { id: "yes-distinguished", label: "Yes Energy logo", src: "/yes-energy-logo.png" },
@@ -560,6 +568,12 @@ describe("App", () => {
       expect(logo).toBeInTheDocument();
       expect(logo).toHaveAttribute("src", src);
     }
+
+    await user.click(
+      within(timelineList).getByRole("button", {
+        name: /Distinguished Engineer.*Yes Energy/i,
+      }),
+    );
 
     const detail = container.querySelector(".timeline-grid > .timeline-detail");
     expect(detail).not.toBeNull();

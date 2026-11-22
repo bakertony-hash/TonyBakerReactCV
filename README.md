@@ -49,7 +49,7 @@ The site supports light and dark modes through local React state. The theme togg
 
 The impact section surfaces measurable engineering outcomes, including:
 
-- 90% reduction in configuration time.
+- 99.5% agreement with finance filing for the AI New Zealand inbox agent’s proposed invoice forwards in a held-out month.
 - Ensemble solve times reduced to under one minute.
 - 100% AI-assisted development adoption across relevant teams.
 - 82% improvement in legacy API processing time.
@@ -143,7 +143,7 @@ This file contains the structured CV content used by the application. It exports
 - `education`: degree, field, institution, and distinction.
 - `availability`: current availability and working-time-zone context.
 
-Keeping the CV content in a dedicated data file makes the site easier to maintain. Most copy updates can be made without changing the React component structure.
+Both layouts use this data. Keep the timeline in reverse chronological order so the Interactive layout opens on the latest role. Most copy updates can be made without changing the React components.
 
 ### `src/App.tsx`
 
@@ -251,18 +251,15 @@ To update the main rendering logic or add new interactive sections, edit:
 src/App.tsx
 ```
 
-To replace the downloadable PDF or image assets, update the files in:
-
-```text
-public/
-```
+For the engineering CV, copy the current `Tony_Baker_CV.pdf` from Dropbox’s `Information/CV and Resume` folder to `public/Tony_Baker_CV.pdf`. The AI adviser CV has its own source file and download URL. Keep both public filenames stable so existing links continue to work.
 
 ## Quality Checks
 
 Before publishing changes, run:
 
 ```bash
+pnpm test
 pnpm build
 ```
 
-This verifies that TypeScript compiles successfully and that Vite can produce the production build Vercel will deploy.
+After changing a PDF, check that the built download matches the source and that the link works from both layouts.

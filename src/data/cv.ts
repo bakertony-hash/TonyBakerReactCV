@@ -43,7 +43,7 @@ export const profile = {
   ],
   summary: [
     "Distinguished Engineer and Software Architect with more than 26 years of experience delivering commercial software products, modernising high-throughput enterprise platforms and designing resilient, scalable systems.",
-    "Hands‑on senior Individual Contributor (IC) specialising in emerging technologies and business execution, delivering production‑ready AI and agentic workflows while driving platform modernisation and cross‑functional alignment.",
+    "Hands-on senior individual contributor building AI agents and modernising software platforms. Recent work with AI New Zealand includes leading development of an accounts payable inbox agent for a New Zealand food exporter.",
   ],
 };
 
@@ -126,10 +126,10 @@ export const expertise: ExpertiseCategory[] = [
 
 export const impactHighlights: ImpactHighlight[] = [
   {
-    metric: "90%",
-    label: "reduction in configuration time",
+    metric: "99.5%",
+    label: "match with finance filing",
     detail:
-      "Architected self-service forecasting microservices that reduced multi-team engineering configuration from several hours to 15 minutes.",
+      "In a held-out month, 99.5% of the AI inbox agent’s proposed invoice forwards matched the finance team’s filing.",
     theme: "teal",
   },
   {
@@ -157,6 +157,21 @@ export const impactHighlights: ImpactHighlight[] = [
 
 export const timeline: TimelineEntry[] = [
   {
+    id: "ai-new-zealand",
+    company: "AI New Zealand",
+    role: "Independent Contractor",
+    period: "Sep 2026 - Present",
+    location: "Auckland, New Zealand",
+    focus: "Technical lead for an accounts payable AI inbox agent for a New Zealand food exporter.",
+    tags: ["Python", "Azure Functions", "Microsoft Graph", "Azure AI Foundry", "Azure SQL", "Power BI"],
+    bullets: [
+      "Built a production inbox agent in the client’s Microsoft tenant. It classifies incoming emails, forwards invoice PDFs to the existing capture system and leaves uncertain emails for finance to review.",
+      "Scoped mailbox access with Microsoft Entra managed identity and Exchange Online RBAC. Added checks for suspicious senders and duplicates, and required named approval for new suppliers and bank account changes.",
+      "Evaluated about 10,000 emails across four months to set a forwarding threshold. In the held-out month, 99.5% of proposed forwards matched the finance team’s filing.",
+      "Built an Azure SQL decision log and a Power BI review queue. Led historical evaluation, shadow testing and trial stages with finance, IT, BI and the managed service provider.",
+    ],
+  },
+  {
     id: "yes-distinguished",
     company: "Yes Energy",
     logo: {
@@ -173,6 +188,7 @@ export const timeline: TimelineEntry[] = [
       "Served as a senior hands-on IC directing AI integration, technical strategy, platform modernisation and cross-team developer enablement.",
       "Championed practical AI and agent workflows using Claude Code, Cursor, Azure AI Foundry, custom AI skills and targeted internal micro-agents.",
       "Designed production-grade forecasting automation architectures that centralised system execution and decoupled dependencies on SysOps and reliability teams.",
+      "Reduced complex forecasting setup from several hours of coordination to about 10 minutes through analyst self-service.",
       "Constructed Azure DevOps CI/CD pipelines and modular infrastructure patterns for repeatable, predictable software deployment.",
       "Created automated migration utilities for substantial historical predictive forecast data sets, including roughly 38,800 records, resolving a critical commercial customer friction point.",
       "Accelerated organisational engineering productivity by driving 100% adoption of AI-assisted development across cross-functional Forecasting teams in APAC and the US via practical workshops, pair-programming and safety frameworks.",

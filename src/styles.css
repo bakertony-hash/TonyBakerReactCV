@@ -590,6 +590,10 @@ h3 {
     transform 160ms ease;
 }
 
+.timeline-button-content:only-child {
+  grid-column: 1 / -1;
+}
+
 .timeline-button:hover,
 .timeline-button.active {
   border-color: color-mix(in srgb, var(--teal), var(--line) 55%);

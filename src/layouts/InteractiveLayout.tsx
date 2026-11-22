@@ -425,9 +425,9 @@ function TimelineButton({
               className={`timeline-logo timeline-logo--${logoVariant}`}
             />
           </span>
-        ) : (
+        ) : entry.id === "earlier" ? (
           <EarlyCareerBadge size="compact" />
-        )}
+        ) : null}
         <span className="timeline-button-content">
           <strong>{entry.role}</strong>
           <span>{entry.company}</span>
@@ -460,9 +460,9 @@ function TimelineDetailContent({ entry }: { entry: TimelineEntry }) {
               alt={entry.logo.alt}
               className={`detail-company-logo detail-company-logo--${logoVariant}`}
             />
-          ) : (
+          ) : entry.id === "earlier" ? (
             <EarlyCareerBadge size="detail" />
-          )}
+          ) : null}
           <div>
             <p className="period">{entry.period}</p>
             <h3>{entry.role}</h3>
