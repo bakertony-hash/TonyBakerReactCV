@@ -117,7 +117,7 @@ export const profiles: Record<ProfileId, Profile> = {
     meta: {
       title: "Tony Baker | AI Engineer and Software Architect",
       description:
-        "AI engineer and software architect in Auckland. Builds AI agents and production systems, with case studies, skills and a downloadable CV.",
+        "Tony Baker is an AI engineer and software architect in Auckland. He builds AI agents and production systems. Case studies, skills and a downloadable CV.",
       image: "/og-engineering.png",
     },
   },
@@ -147,7 +147,7 @@ export const profiles: Record<ProfileId, Profile> = {
     meta: {
       title: "Tony Baker | Managing Director and Technology Leader",
       description:
-        "Managing director and technology leader in Auckland. Built TESLA Forecasting's Asia-Pacific business to 41 clients across six countries. Downloadable CV.",
+        "Tony Baker is a technology leader in Auckland who built TESLA Forecasting's Asia-Pacific business to 41 clients across six countries. Downloadable CV.",
       image: "/og-executive.png",
     },
   },

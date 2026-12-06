@@ -2,7 +2,8 @@
 //   1. Every page was prerendered to HTML with a heading, title and canonical link.
 //   2. Every local file a page links to exists (CVs, images, scripts, styles).
 //   3. Every page carries structured data that parses and names a person.
-//   4. The plain-text copies for AI tools exist (llms.txt and the Markdown profiles).
+//   4. The plain-text copies for AI tools exist (llms.txt and the Markdown profiles),
+//      and every sitemap entry has a date.
 //   5. JavaScript and CSS stay inside the size budget.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -59,6 +60,11 @@ for (const name of textCopies) {
     fail(`${name}: missing or does not start with the expected heading`);
   }
 }
+
+const sitemap = readFileSync(join(out, "sitemap.xml"), "utf8");
+const entries = sitemap.match(/<url>/g)?.length ?? 0;
+const dated = sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)?.length ?? 0;
+if (entries === 0 || dated !== entries) fail(`sitemap.xml: ${dated} of ${entries} entries have a date`);
 
 const assets = readdirSync(join(out, "assets"));
 const gzipKb = (extension) =>

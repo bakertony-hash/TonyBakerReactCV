@@ -214,6 +214,12 @@ describe("navigation and contact", () => {
     );
   });
 
+  it.each(["/", "/engineering", "/executive"])("says who Tony is in the third person in the footer on %s", (path) => {
+    renderSite(path);
+
+    expect(within(screen.getByRole("contentinfo")).getByText(person.description)).toBeInTheDocument();
+  });
+
   it.each(["/", "/engineering", "/executive"])("gives contact details on %s", (path) => {
     renderSite(path);
 

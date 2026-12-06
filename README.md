@@ -73,7 +73,9 @@ Three things help search engines and AI assistants read the site. All are built 
 - **Structured data (`app/structured-data.ts`).** Every page carries a schema.org `ProfilePage` and the same `Person` record: occupations, current and past employers, education, skills, LinkedIn and GitHub. Current employers are the roles whose period ends in "present".
 - **Plain-text copies (`app/markdown.ts`).** `/llms.txt` is an index for AI tools. `/engineering.md` and `/executive.md` are Markdown copies of the two profiles. Each profile page links to its copy with a `rel="alternate"` tag.
 
-Three fields in `person` feed these and do not appear on the pages: `description` (a third-person summary), `occupations` and `github`.
+`person.description` is a third-person summary. It feeds these and also appears in the footer of every page, so search engines and AI tools can quote it from the visible text. The page descriptions in `profiles` also name Tony in the third person. Two fields feed these and do not appear on the pages: `occupations` and `github`.
+
+`public/sitemap.xml` lists the pages. The build adds a `lastmod` date to each entry: the date of the last commit, or the build date if git history is missing.
 
 After launch, register the site with Google Search Console and Bing Webmaster Tools and submit `https://tonybakercv.work/sitemap.xml`. To check the structured data, paste a page address into Google's Rich Results Test.
 
@@ -124,6 +126,8 @@ The site is hosted on Vercel. Pushing to `main` deploys to production. Pushing a
 
 Vercel serves `build/client/404.html` for unknown addresses.
 
+Visitor numbers come from Vercel Web Analytics (`@vercel/analytics`, added in `app/root.tsx`). It counts page views, including moves between pages, without cookies, so the site needs no consent banner. Turn it on once in the Vercel dashboard: open the project, choose Analytics, then Enable. Until then the script loads but nothing is recorded. It runs only on Vercel, so local previews log a missing `/_vercel/insights/script.js`; that is expected. Counting CV downloads as events needs a paid Vercel plan.
+
 Before you merge to `main`, open the preview deployment and check the three pages, both downloads and one old CV link.
 
 ## Change the design
@@ -131,7 +135,7 @@ Before you merge to `main`, open the preview deployment and check the three page
 - Colours and fonts: the tokens at the top of `app/styles.css`. The Grounded system fixes these. Lime is used only on forest backgrounds or as a shape, never as text on white.
 - Light and dark themes: each theme-dependent token is a `light-dark(light, dark)` pair, so a colour change is made once, in the token. Use `--accent` for small accent text and icons, and `--primary` with `--on-primary` for buttons and selected states. `--forest`, `--green` and `--lime` are the same in both themes.
 - Theme choice: the footer switch (`app/components/ThemeSwitch.tsx`) offers System, Light and Dark. System is the default and follows the device. A Light or Dark choice is saved in the browser's `localStorage` under `theme`, and a small script in `app/root.tsx` applies it before the page paints. Printing always uses the light theme.
-- Layout breakpoints: 900 px (narrow layout) and 560 px (two-row phone header), at the bottom of `app/styles.css`.
+- Layout breakpoints: 900 px (narrow layout) and 560 px (two-row phone header), at the bottom of `app/styles.css`. On phones only the top header row (`.head-bar`) stays at the top of the screen; the profile buttons scroll away.
 - A new page: add it to `app/routes.ts`, to `prerender` in `react-router.config.ts`, to `public/sitemap.xml` and to the page list in `scripts/check-build.mjs`.
 
 ## History

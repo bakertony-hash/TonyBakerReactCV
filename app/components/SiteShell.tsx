@@ -17,12 +17,35 @@ export function SiteShell({ children }: { children: ReactNode }) {
       </a>
       <header className="site-head">
         <div className="wrap">
-          <Link className="brand" to="/">
-            <span className="mark" aria-hidden="true">
-              {person.monogram}
-            </span>
-            <span className="brand-name">{person.name}</span>
-          </Link>
+          {/* The bar is one row on wide screens. On phones it is the row that stays at the top, and the profile buttons below it scroll away. */}
+          <div className="head-bar">
+            <Link className="brand" to="/">
+              <span className="mark" aria-hidden="true">
+                {person.monogram}
+              </span>
+              <span className="brand-name">{person.name}</span>
+            </Link>
+            <div className="head-links">
+              <a className="head-link" href={`mailto:${person.email}`}>
+                <MailIcon />
+                <span>Email</span>
+              </a>
+              <a className="head-link" href={linkedinHref} rel="noreferrer">
+                <LinkedInIcon />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+            {current ? (
+              <CvLink
+                className="btn head-cv"
+                cv={current.cv}
+                label={`Download ${current.cv.label} (PDF)`}
+              >
+                <span className="long">{current.cv.label} (PDF)</span>
+                <span className="short">CV</span>
+              </CvLink>
+            ) : null}
+          </div>
           <nav className="switch" aria-label="Profiles">
             {profileList.map((profile) => (
               <NavLink key={profile.id} to={profile.path}>
@@ -31,26 +54,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </NavLink>
             ))}
           </nav>
-          <div className="head-links">
-            <a className="head-link" href={`mailto:${person.email}`}>
-              <MailIcon />
-              <span>Email</span>
-            </a>
-            <a className="head-link" href={linkedinHref} rel="noreferrer">
-              <LinkedInIcon />
-              <span>LinkedIn</span>
-            </a>
-          </div>
-          {current ? (
-            <CvLink
-              className="btn head-cv"
-              cv={current.cv}
-              label={`Download ${current.cv.label} (PDF)`}
-            >
-              <span className="long">{current.cv.label} (PDF)</span>
-              <span className="short">CV</span>
-            </CvLink>
-          ) : null}
         </div>
       </header>
 
@@ -89,9 +92,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <footer className="site-foot">
         <div className="wrap">
-          <span>
-            {person.name} · {person.location}
-          </span>
+          {/* Third person, so search engines and AI tools can quote who Tony is from the visible page. */}
+          <p className="foot-about">{person.description}</p>
           <nav aria-label="Footer">
             {profileList.map((profile) => (
               <CvLink key={profile.id} cv={profile.cv} icon={false}>
