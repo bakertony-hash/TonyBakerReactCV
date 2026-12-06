@@ -182,29 +182,36 @@ h2 {
 
 .switch {
   display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 3px;
+  gap: 8px;
   margin-left: auto;
 }
 
+/* Outlined buttons with an arrow, so the two profiles read as places to go. */
 .switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  padding: 7px 16px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--forest);
   border-radius: 99px;
-  color: var(--muted);
   white-space: nowrap;
 }
 
 .switch a:hover {
-  color: var(--ink);
+  background: var(--sand);
 }
 
 .switch a[aria-current="page"] {
   background: var(--forest);
   color: #fff;
+}
+
+.switch a[aria-current="page"] .icon {
+  display: none;
 }
 
 .head-links {
@@ -1049,7 +1056,7 @@ h2 {
   }
 
   .switch a {
-    padding: 7px 11px;
+    padding: 7px 12px;
     font-size: 13px;
   }
 
@@ -1193,10 +1200,28 @@ h2 {
   }
 }
 
-/* Phones: no room in the header beside the profile switch and CV button. The contact panel still has both links. */
+/* Phones: the header takes two rows. Brand, contact icons and CV button on top, the two profile buttons below. */
 @media (max-width: 560px) {
+  :root {
+    --head-height: 112px;
+  }
+
+  .site-head .wrap {
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 8px;
+  }
+
   .head-links {
-    display: none;
+    margin-left: auto;
+  }
+
+  .switch {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
