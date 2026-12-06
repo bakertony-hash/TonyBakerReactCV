@@ -1,0 +1,108 @@
+import type { ReactNode } from "react";
+import { Link, NavLink, useLocation } from "react-router";
+import { contact, person, profileList, site } from "../content/cv";
+import { CvLink, LinkedInIcon, MailIcon, PhoneIcon } from "./parts";
+
+export function SiteShell({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const current = profileList.find((profile) => pathname.startsWith(profile.path));
+  const phoneHref = `tel:${person.phone.replace(/\s/g, "")}`;
+  const linkedinHref = `https://${person.linkedin}`;
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="site-head">
+        <div className="wrap">
+          <Link className="brand" to="/">
+            <span className="mark" aria-hidden="true">
+              {person.monogram}
+            </span>
+            <span className="brand-name">{person.name}</span>
+          </Link>
+          <nav className="switch" aria-label="Profiles">
+            {profileList.map((profile) => (
+              <NavLink key={profile.id} to={profile.path}>
+                {profile.name}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="head-links">
+            <a className="head-link" href={`mailto:${person.email}`}>
+              <MailIcon />
+              <span>Email</span>
+            </a>
+            <a className="head-link" href={linkedinHref} rel="noreferrer">
+              <LinkedInIcon />
+              <span>LinkedIn</span>
+            </a>
+          </div>
+          {current ? (
+            <CvLink
+              className="btn head-cv"
+              cv={current.cv}
+              label={`Download ${current.cv.label} (PDF)`}
+            >
+              <span className="long">{current.cv.label} (PDF)</span>
+              <span className="short">CV</span>
+            </CvLink>
+          ) : null}
+        </div>
+      </header>
+
+      <main id="main">{children}</main>
+
+      <section className="wrap" aria-labelledby="contact-title">
+        <div className="cta">
+          <div>
+            <h2 id="contact-title" className="cta-q">
+              {contact.question}
+            </h2>
+            <p>{contact.text}</p>
+          </div>
+          <ul className="cta-contact">
+            <li>
+              <a href={`mailto:${person.email}`}>
+                <MailIcon />
+                {person.email}
+              </a>
+            </li>
+            <li>
+              <a href={phoneHref}>
+                <PhoneIcon />
+                {person.phone}
+              </a>
+            </li>
+            <li>
+              <a href={linkedinHref} rel="noreferrer">
+                <LinkedInIcon />
+                {person.linkedin}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <footer className="site-foot">
+        <div className="wrap">
+          <span>
+            {person.name} · {person.location}
+          </span>
+          <nav aria-label="Footer">
+            {profileList.map((profile) => (
+              <CvLink key={profile.id} cv={profile.cv} icon={false}>
+                {profile.cv.label}
+              </CvLink>
+            ))}
+            <Link to="/engineering#site">How this site is built</Link>
+            <a href={site.repo} rel="noreferrer">
+              GitHub
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </>
+  );
+}

@@ -1,4 +1,6 @@
 node_modules/
+build/
+.react-router/
 dist/
 .worktrees/
 .DS_Store
@@ -6,3 +8,4 @@ dist/
 .env
 .env.*
 !.env.example
+.claude/worktrees/
