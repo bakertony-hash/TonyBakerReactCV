@@ -1,267 +1,138 @@
-# Tony Baker Interactive CV
+# Tony Baker CV site
 
-An interactive React and TypeScript CV for Tony Baker, designed for recruiters, hiring managers, and technical leaders who want more than a static resume PDF.
+Tony Baker's CV as a website, live at [tonybakercv.work](https://tonybakercv.work). It serves two audiences from one set of facts:
 
-The site presents Tony's senior engineering profile as a focused, explorable web experience. It combines a concise executive summary, measurable impact highlights, an interactive career timeline, a capability map, education details, and direct contact actions in a single responsive application.
+| Address | Audience | CV offered |
+| --- | --- | --- |
+| `/` | Anyone. States who Tony is and offers both profiles. | Both |
+| `/engineering` | People hiring an AI engineer or software architect. | AI Engineering CV |
+| `/executive` | People hiring a managing director or technology leader. | Executive CV |
 
-## Purpose
+Send the address that matches the role. Each profile page has its own headline, figures, link preview and CV download. The header keeps the download button and the profile switch in view.
 
-This project is both a personal CV and a small product-quality frontend example. The aim is to make Tony's experience easy to scan quickly while still giving technical readers enough depth to understand the kind of systems, teams, and business problems he has worked with.
+## How it is built
 
-The content is aimed at roles such as:
-
-- Distinguished Engineer
-- AI Engineering Lead
-- AI Architect
-- AI Product Engineer
-- Senior hands-on individual contributor roles
-
-## What the Website Does
-
-The application turns a traditional CV into an interactive profile.
-
-### Overview Section
-
-The first screen introduces Tony's professional positioning, location, target roles, and summary. It includes primary contact actions:
-
-- Start a conversation by opening a pre-addressed email link.
-- Download either the engineering-focused CV or the AI adviser CV as PDF files from the public assets folder.
-
-The profile panel also highlights role fit, location, and core positioning around production AI, architecture, and platform modernisation.
-
-### Navigation Rail
-
-A fixed navigation rail lets visitors jump directly to key sections:
-
-- Overview
-- Impact
-- Experience
-- Expertise
-- Contact
-
-When a visitor clicks a navigation item, the target section receives a short visual highlight. This helps orient the reader and makes the single-page layout feel more deliberate.
-
-### Theme Toggle
-
-The site supports light and dark modes through local React state. The theme toggle changes the root application class, and the visual system is driven by CSS custom properties so both themes share the same component structure.
-
-### Impact Highlights
-
-The impact section surfaces measurable engineering outcomes, including:
-
-- 99.5% agreement with finance filing for the AI New Zealand inbox agent’s proposed invoice forwards in a held-out month.
-- Ensemble solve times reduced to under one minute.
-- 100% AI-assisted development adoption across relevant teams.
-- 82% improvement in legacy API processing time.
-
-These cards are intended to help recruiters and hiring managers quickly identify concrete results rather than only responsibilities.
-
-### Interactive Experience Timeline
-
-The experience section is built as a selectable timeline. Each role appears as a button in the timeline list. Selecting a role updates the detail panel with:
-
-- Role title
-- Company
-- Dates
-- Location
-- Professional focus
-- Capability tags
-- Achievement bullets
-
-This makes the career history easier to explore than a long static list, especially for visitors who want to compare leadership, architecture, AI, and hands-on engineering work across different periods.
-
-### Expertise Map
-
-The expertise section groups capabilities into selectable categories:
-
-- AI and agent ecosystem
-- Architecture and patterns
-- Languages and frameworks
-- Infrastructure and enablement
-- Leadership
-
-Each category updates the panel beside it with a summary and skill tags. The goal is to make the technical range visible without overwhelming the page with a single dense skills list.
-
-### Education and Availability
-
-The closing section includes education, academic distinction, availability, contact links, phone, email, and LinkedIn. It is designed as a conversion point for recruiters who have finished scanning the profile and want to make contact.
-
-## Technical Overview
-
-This is a Vite-powered React application using TypeScript.
-
-Core technologies:
-
-- React 19
-- TypeScript
-- Vite
-- Lucide React icons
-- CSS custom properties for theming
-- Responsive CSS media queries
-
-The app is intentionally lightweight. It does not require a backend, database, authentication, or environment variables. All CV content is local structured data rendered by React components.
-
-## Project Structure
+- **React Router 8 (framework mode), React 19, TypeScript, Vite.** `react-router.config.ts` sets `ssr: false` and lists the addresses to prerender. The build writes each page to plain HTML in `build/client`, then React hydrates it. No server, database or environment variables.
+- **One content file.** All copy and figures are in `app/content/cv.ts`. Pages hold no facts of their own.
+- **Grounded design system.** Colours and fonts are fixed tokens at the top of `app/styles.css`. Fonts are self-hosted through `@fontsource-variable`.
 
 ```text
-.
-├── index.html
-├── package.json
-├── pnpm-lock.yaml
-├── public/
-│   ├── Tony_Baker_CV.pdf
-│   ├── Tony_Baker_AI_Business_Adviser_CV.pdf
-│   ├── tony-baker-headshot.png
-│   └── waikato-logo.svg
-├── src/
-│   ├── App.tsx
-│   ├── main.tsx
-│   ├── components/
-│   │   ├── CvDownloadLinks.tsx
-│   │   └── LayoutSwitcher.tsx
-│   ├── layouts/
-│   │   ├── InteractiveLayout.tsx
-│   │   └── StaticLayout.tsx
-│   ├── styles.css
-│   └── data/
-│       └── cv.ts
-├── tsconfig.json
-├── tsconfig.node.json
-└── vite.config.ts
+app/
+  content/cv.ts          All copy, figures, roles, case studies and skills
+  content/cv-files.json  Size and date of each CV PDF (written by pnpm sync-cv)
+  routes.ts              The route table
+  routes/                home, engineering, executive, not-found, and the three text routes
+  components/            SiteShell (header, contact panel, footer) and shared parts
+  meta.ts                Title, description, canonical link and link-preview tags
+  structured-data.ts     schema.org data added to every page
+  markdown.ts            Builds llms.txt and the Markdown copy of each profile
+  styles.css             The whole stylesheet
+public/                  CV PDFs, headshot, link-preview images, favicon, sitemap
+scripts/
+  sync-cv.mjs            Copies the CVs from Dropbox into public/
+  make-images.py         Builds the headshot and link-preview images
+  postbuild.mjs          Copies the not-found page to 404.html
+  check-build.mjs        Checks the build: pages, links and size budget
+test/                    Page behaviour, accessibility and content checks
+vercel.json              Hosting settings and redirects for old CV links
 ```
 
-## How the Code Works
+## Commands
 
-### `src/data/cv.ts`
+Requires Node 22.22 or later and pnpm.
 
-This file contains the structured CV content used by the application. It exports:
+| Command | What it does |
+| --- | --- |
+| `pnpm install` | Installs dependencies. |
+| `pnpm dev` | Starts the development server on `127.0.0.1`. |
+| `pnpm build` | Builds and prerenders the site into `build/client`. |
+| `pnpm preview` | Serves `build/client` on `http://127.0.0.1:4173`. Run `pnpm build` first. |
+| `pnpm test` | Runs the tests. |
+| `pnpm typecheck` | Generates route types, then type-checks. |
+| `pnpm check:build` | Checks the last build. |
+| `pnpm verify` | Runs type-check, tests, build and build check in order. |
+| `pnpm sync-cv` | Copies the two CV PDFs from Dropbox into `public/`. |
 
-- `profile`: name, title, contact details, target roles, and summary copy.
-- `impactHighlights`: measurable outcomes shown in the impact card grid.
-- `timeline`: career history used by the interactive experience section.
-- `expertise`: grouped skill and capability categories.
-- `education`: degree, field, institution, and distinction.
-- `availability`: current availability and working-time-zone context.
+## Update the content
 
-Both layouts use this data. Keep the timeline in reverse chronological order so the Interactive layout opens on the latest role. Most copy updates can be made without changing the React components.
+All wording changes are made in `app/content/cv.ts`.
 
-### `src/App.tsx`
+- **Figures.** Each figure is defined once in `facts`. A page shows a figure by listing its id in a `stats` group, so a corrected number changes everywhere at once.
+- **Profiles.** `profiles` holds the headline, introduction, landing-page tab, figures and page description for each profile.
+- **Career.** `roles` holds each job once, with one summary line per profile. Set `only` to show a job on one profile only.
+- **Case studies, skills, milestones.** Each has its own list in the same file.
+- **Titles end with a full stop.** A test enforces this.
 
-This is the main application component. It handles:
+The CVs are the source of truth. When a CV changes, update `cv.ts` to match, then follow the next section.
 
-- Rendering the full single-page CV experience.
-- Tracking the selected timeline entry.
-- Tracking the selected expertise category.
-- Switching between light and dark themes.
-- Triggering temporary section highlights when navigation links are used.
-- Rendering smaller UI components such as `TimelineButton` and `ExpertisePanel`.
+## Search engines and AI tools
 
-The component uses `useState`, `useMemo`, `useRef`, and `useEffect` for local interaction state. There is no global state management because the app is small and self-contained.
+Three things help search engines and AI assistants read the site. All are built from `app/content/cv.ts`, so they need no separate upkeep.
 
-### `src/styles.css`
+- **Prerendered HTML.** The full text of every page is in the HTML, so crawlers that do not run JavaScript can read it.
+- **Structured data (`app/structured-data.ts`).** Every page carries a schema.org `ProfilePage` and the same `Person` record: occupations, current and past employers, education, skills, LinkedIn and GitHub. Current employers are the roles whose period ends in "present".
+- **Plain-text copies (`app/markdown.ts`).** `/llms.txt` is an index for AI tools. `/engineering.md` and `/executive.md` are Markdown copies of the two profiles. Each profile page links to its copy with a `rel="alternate"` tag.
 
-This file contains the full visual system and responsive layout. It defines:
+Three fields in `person` feed these and do not appear on the pages: `description` (a third-person summary), `occupations` and `github`.
 
-- Light and dark theme tokens.
-- Page layout and fixed navigation.
-- Hero, impact, timeline, expertise, education, contact, and footer styles.
-- Section highlight animation.
-- Mobile and tablet responsive rules.
-- Reduced-motion handling through `prefers-reduced-motion`.
+After launch, register the site with Google Search Console and Bing Webmaster Tools and submit `https://tonybakercv.work/sitemap.xml`. To check the structured data, paste a page address into Google's Rich Results Test.
 
-The design uses CSS variables heavily so that theme changes are centralized and component styles remain consistent.
+## Update the CVs
 
-### `public/`
+The Word and PDF files are in Dropbox at `Information/CV and Resume`:
 
-The public folder contains static assets that Vite serves from the site root:
+- `Tony Baker CV - AI Engineering.pdf`
+- `Tony Baker CV - Executive.pdf`
 
-- `/Tony_Baker_CV.pdf` for the engineering-focused downloadable CV.
-- `/Tony_Baker_AI_Business_Adviser_CV.pdf` for the AI adviser CV.
-- `/tony-baker-headshot.png` for the profile image.
-- `/waikato-logo.svg` for the education section.
+1. Export the changed CV to PDF in that folder, with the same file name.
+2. Run `pnpm sync-cv`. It copies both PDFs into `public/` and records their size and date in `app/content/cv-files.json`.
+3. Run `pnpm verify`.
+4. Commit the PDFs and `cv-files.json` together.
 
-## Local Development
+If the PDFs are in another folder, set `CV_SOURCE_DIR` to that folder before step 2. A test fails if a PDF in `public/` differs in size from the record, which catches a PDF replaced by hand.
 
-Install dependencies:
+The public file names are `/Tony-Baker-CV-AI-Engineering.pdf` and `/Tony-Baker-CV-Executive.pdf`. Do not rename them: links in sent applications point to them.
 
-```bash
-pnpm install
-```
+## Update the images
 
-Start the local development server:
+`scripts/make-images.py` builds `public/tony-baker.jpg` and the three link-preview images (`og-*.png`) from `scripts/assets/tony-baker-headshot.png`. It needs Python with Pillow and reads Arial from `C:/Windows/Fonts`.
 
-```bash
-pnpm dev
-```
+Run `python scripts/make-images.py` after you replace the headshot or change a profile headline. The headlines on the preview images are set at the bottom of the script.
 
-Vite will serve the site locally. The project script binds to `127.0.0.1`.
+## Checks
 
-## Production Build
+`pnpm verify` runs everything CI runs. `.github/workflows/ci.yml` runs it on every push and pull request.
 
-Create a production build:
+- **Tests (`test/site.test.tsx`).** Render each page and check what a visitor relies on: headlines, the profile switch, every CV link, contact details and the not-found page. An axe accessibility scan runs on each page.
+- **Content checks (`test/content.test.ts`).** CV files match their record, link-preview images exist, descriptions fit in a search result and titles follow house style.
+- **Discovery checks (`test/discovery.test.ts`).** The structured data names the right person, employers and profiles, and the text copies carry every figure, job and link.
+- **Build check (`scripts/check-build.mjs`).** Confirms every page was prerendered with a heading, title, canonical link and valid structured data, that the three text copies were built, that every local link resolves to a file, and that JavaScript and CSS stay inside the size budget (135 KB and 12 KB gzipped).
 
-```bash
-pnpm build
-```
+The axe scan in the tests cannot measure colour contrast, because the test environment does not render. If you change colours or put text on a new background, check contrast in a browser.
 
-This runs TypeScript compilation first, then creates the optimized Vite output in:
+## Deploy
 
-```text
-dist/
-```
+The site is hosted on Vercel. Pushing to `main` deploys to production. Pushing any other branch creates a preview deployment with its own address.
 
-Preview the production build locally:
+`vercel.json` overrides the project settings in the Vercel dashboard:
 
-```bash
-pnpm preview
-```
+- Build command `pnpm build`, output directory `build/client`, no framework preset.
+- `/Tony_Baker_CV.pdf` redirects to the AI Engineering CV, so links to the previous site still work.
+- `/Tony_Baker_AI_Business_Adviser_CV.pdf` redirects to `/executive`. That CV is retired.
+- Files under `/assets/` are cached for a year. Their names change when their content changes.
+- `.md` files and `/llms.txt` are served as UTF-8 text.
 
-## Deploying to Vercel
+Vercel serves `build/client/404.html` for unknown addresses.
 
-This project is ready for Vercel as a standard Vite app.
+Before you merge to `main`, open the preview deployment and check the three pages, both downloads and one old CV link.
 
-Recommended Vercel import settings:
+## Change the design
 
-- Framework Preset: `Vite`
-- Root Directory: `./`
-- Install Command: `pnpm install`
-- Build Command: `pnpm build`
-- Output Directory: `dist`
-- Environment Variables: none required
+- Colours and fonts: the tokens at the top of `app/styles.css`. The Grounded system fixes these. Lime is used only on forest backgrounds or as a shape, never as text on white.
+- Layout breakpoint: one, at 900 px, at the bottom of `app/styles.css`.
+- A new page: add it to `app/routes.ts`, to `prerender` in `react-router.config.ts`, to `public/sitemap.xml` and to the page list in `scripts/check-build.mjs`.
 
-After the GitHub repository is connected to Vercel, pushes to the production branch can automatically trigger deployments.
+## History
 
-## Maintenance Notes
-
-To update the CV content, edit:
-
-```text
-src/data/cv.ts
-```
-
-Update the shared `expertise` list for Engineering Capabilities in both layouts. Keep project-specific implementation details and measured outcomes in the experience timeline or impact highlights.
-
-To change layout, styling, theme colors, or responsive behavior, edit:
-
-```text
-src/styles.css
-```
-
-To update the main rendering logic or add new interactive sections, edit:
-
-```text
-src/App.tsx
-```
-
-For the engineering CV, copy the current `Tony_Baker_CV.pdf` from Dropbox’s `Information/CV and Resume` folder to `public/Tony_Baker_CV.pdf`. The AI adviser CV has its own source file and download URL. Keep both public filenames stable so existing links continue to work.
-
-## Quality Checks
-
-Before publishing changes, run:
-
-```bash
-pnpm test
-pnpm build
-```
-
-After changing a PDF, check that the built download matches the source and that the link works from both layouts.
+- `docs/mockups/redesign-mockup.html` is the mockup this design was built from.
+- `docs/stitch-reference` and `docs/superpowers` describe the previous site, which had Interactive and Static layouts of a single profile. They are kept for reference only.

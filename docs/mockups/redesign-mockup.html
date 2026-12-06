@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redesign mockup · Tony Baker</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Grounded tokens (fixed) */
+:root{
+  --forest:#16302A; --green:#2F7A5B; --lime:#C8E36B; --sand:#EFE9DD;
+  --paper:#FFFFFF; --ink:#16302A; --muted:#6B7A74; --line:#E3E6E2;
+  --f-display:'Space Grotesk',Arial,sans-serif; --f-body:'Inter',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:34px;margin-top:6px}
+h3{font-size:24px}
+h4{font-size:16px;line-height:1.3}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--green)}
+.source{font-size:12px;color:var(--muted);margin-top:12px}
+.section{padding:72px 0 0}
+.section-head{margin-bottom:28px;max-width:760px}
+.section-head p{margin-top:10px;color:var(--muted)}
+
+/* Mockup bar (not part of the design) */
+.mockbar{background:var(--sand);font-size:12px;color:var(--muted)}
+.mockbar .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-top:7px;padding-bottom:7px}
+.mockbar strong{color:var(--ink)}
+.mockbar a{text-decoration:none;padding:2px 10px;border-radius:99px;border:1px solid transparent}
+.mockbar a[aria-current="page"]{border-color:var(--forest);color:var(--ink);font-weight:700}
+
+/* Header */
+.site-head{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.site-head .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:36px;height:36px;display:grid;place-items:center;background:var(--lime);color:var(--forest);font-family:var(--f-display);font-weight:700;border-radius:8px;font-size:15px}
+.brand-name{font-family:var(--f-display);font-weight:700;font-size:18px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-left:auto}
+.switch a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 16px;border-radius:99px;color:var(--muted)}
+.switch a:hover{color:var(--ink)}
+.switch a.on{background:var(--forest);color:#fff}
+.head-link{font-size:14px;font-weight:600;text-decoration:none}
+.head-link:hover{text-decoration:underline}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-body);font-size:14px;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;border:1.5px solid var(--forest);background:var(--forest);color:#fff;white-space:nowrap}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--forest)}
+.btn.onforest{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+.btn:hover{opacity:.88}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Hero */
+.hero{background:var(--forest);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:0;bottom:0;right:0;width:max(150px,calc((100vw - 1120px)/2 + 200px));background:var(--green)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{font-size:52px;line-height:1.04;margin:14px 0 18px;color:#fff}
+.hero p.sub{font-size:19px;line-height:1.5;opacity:.88;max-width:600px}
+.hero .actions{margin-top:28px}
+.hero-art{position:relative;height:300px}
+.hero-art .dot{position:absolute;right:112px;top:-14px;width:76px;height:76px;border-radius:50%;background:var(--lime)}
+.hero-art img{position:absolute;right:36px;top:30px;width:270px;height:270px;border-radius:50%;object-fit:cover;border:6px solid var(--forest)}
+/* CV card in role heroes */
+.cv-card{position:relative;background:var(--paper);color:var(--ink);border-radius:16px;padding:26px}
+.cv-card .dot{position:absolute;right:-18px;top:-26px;width:60px;height:60px;border-radius:50%;background:var(--lime)}
+.hero .cv-card .eyebrow{color:var(--green)}
+.cv-card h3{font-size:22px;margin:6px 0 4px}
+.cv-card p{font-size:13px;color:var(--muted)}
+.cv-card .btn{margin-top:16px;width:100%;justify-content:center}
+.cv-card .alt{display:block;margin-top:12px;font-size:13px;font-weight:600;text-align:center}
+
+/* Doors */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.door{border:1.5px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+.door:hover{border-color:var(--forest)}
+.door h3{font-size:28px;margin:8px 0 10px}
+.door > p{color:var(--muted)}
+.proof{list-style:none;margin:20px 0 26px;display:flex;flex-direction:column;gap:12px}
+.proof li{position:relative;padding-left:22px;font-size:15px;line-height:1.5}
+.proof li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:2px;background:var(--green)}
+.door .actions{margin-top:auto}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--sand);border-radius:14px;padding:22px}
+.stat:first-child{background:var(--forest);color:#fff}
+.stat:first-child .stat-num{color:var(--lime)}
+.stat-num{font-family:var(--f-display);font-size:42px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.stat-label{font-size:14px;line-height:1.45;margin-top:10px}
+
+/* Career at a glance */
+.glance{display:grid;grid-template-columns:repeat(6,1fr);border-top:3px solid var(--forest)}
+.glance > div{position:relative;padding:18px 14px 0 0}
+.glance > div::before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:var(--green);border:3px solid var(--paper)}
+.glance > div:last-child::before{background:var(--lime);border-color:var(--forest);border-width:2px}
+.glance .yrs{font-family:var(--f-display);font-weight:700;font-size:15px}
+.glance .role{font-size:14px;font-weight:600;line-height:1.35;margin-top:4px}
+.glance .org{font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+
+/* Case studies */
+.case{border:1.5px solid var(--line);border-radius:18px;padding:32px;margin-bottom:24px}
+.case-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.case-head h3{font-size:28px;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span,.chips span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--sand)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin-top:26px}
+.case-grid h4{font-family:var(--f-body);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.case-grid p{font-size:15px}
+.diagram{margin-top:28px;overflow-x:auto}
+.diagram svg{display:block;min-width:820px;width:100%;height:auto}
+.diagram text{font-family:var(--f-body);font-size:12px;fill:var(--ink)}
+.callout{margin-top:26px;padding:18px 22px 18px 34px;background:var(--sand);border-radius:12px;position:relative}
+.callout::before{content:"";position:absolute;left:16px;top:16px;bottom:16px;width:4px;border-radius:3px;background:var(--green)}
+.callout p{margin-top:4px;font-size:15px}
+
+/* Skills */
+.skills{border-top:1px solid var(--line)}
+.skill-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.skill-row p{font-size:15px}
+
+/* Career list */
+.career{border-top:1px solid var(--line)}
+.career-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.career-row .when{font-size:14px;color:var(--muted)}
+.career-row .org{font-size:14px;color:var(--green);font-weight:600;margin:2px 0 6px}
+.career-row p{font-size:15px}
+.edu{margin-top:18px;font-size:14px;color:var(--muted)}
+
+/* Steps and findings */
+.steps{list-style:none;display:flex;flex-direction:column;gap:22px;max-width:820px}
+.steps li,.finding{display:flex;gap:16px}
+.s-dot,.f-num{flex:none;width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:14px;font-family:var(--f-display)}
+.s-dot{background:var(--green);color:#fff;border-radius:50%}
+.f-num{background:var(--sand);border-radius:8px}
+.steps p,.finding p{font-size:15px;margin-top:3px}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.panel{border:1.5px solid var(--line);border-radius:18px;padding:28px}
+.panel h3{font-size:22px;margin:6px 0 10px}
+.panel p{font-size:15px}
+
+/* Built strip */
+.built{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.built div{border-top:3px solid var(--forest);padding-top:14px}
+.built p{font-size:15px;margin-top:6px;color:var(--muted)}
+
+/* Ask panel (phase 2) */
+.ask{background:var(--sand);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.ask h3{font-size:26px;margin:6px 0 8px}
+.ask p{font-size:15px}
+.ask-box{background:var(--paper);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:15px}
+.ask-box span.go{background:var(--forest);color:var(--lime);font-weight:700;font-size:13px;padding:6px 12px;border-radius:8px}
+.ask .chips{margin-top:12px}
+.ask .chips span{background:var(--paper)}
+
+/* CTA and footer */
+.cta{margin-top:72px;padding:36px 40px;display:flex;justify-content:space-between;align-items:center;gap:32px;background:var(--forest);color:#fff;border-radius:20px;flex-wrap:wrap}
+.cta-q{font-family:var(--f-display);font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.cta p{font-size:15px;margin-top:8px;opacity:.88}
+.cta-contact{font-size:16px;line-height:1.9;color:var(--lime);font-weight:600}
+.cta-contact a{text-decoration:none}
+.site-foot{margin-top:56px;border-top:1px solid var(--line)}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:28px;font-size:13px;color:var(--muted)}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}
+  .hero::after{display:none}
+  .hero h1{font-size:38px}
+  .hero-art{height:auto}
+  .hero-art .dot{display:none}
+  .hero-art img{position:static;width:150px;height:150px;border-color:var(--green)}
+  .cv-card .dot{right:14px;top:-22px}
+  .doors,.cols,.findings,.ask,.case-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .built{grid-template-columns:1fr}
+  .glance{grid-template-columns:1fr;border-top:none;border-left:3px solid var(--forest)}
+  .glance > div{padding:0 0 20px 22px}
+  .glance > div::before{top:4px;left:-8px}
+  .skill-row,.career-row{grid-template-columns:1fr;gap:6px}
+  .site-head .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;gap:10px}
+  .brand-name,.head-link{display:none}
+  .switch a{padding:7px 12px}
+  h2{font-size:28px}
+  .cta{padding:28px}
+}
+</style>
+</head>
+<body data-view="home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+</svg>
+
+<div class="mockbar"><div class="wrap">
+  <strong>Mockup for review</strong><span>Draft copy. Download buttons are not wired up.</span>
+  <span style="margin-left:auto">Pages:</span>
+  <a href="#home" data-nav="home">Landing</a>
+  <a href="#engineering" data-nav="engineering">AI Engineering</a>
+  <a href="#executive" data-nav="executive">Executive</a>
+</div></div>
+
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="#home"><span class="mark">TB</span><span class="brand-name">Tony Baker</span></a>
+  <nav class="switch" aria-label="Choose a profile">
+    <a href="#engineering" data-nav="engineering">AI Engineering</a>
+    <a href="#executive" data-nav="executive">Executive</a>
+  </nav>
+  <a class="head-link" href="mailto:baker.tony@gmail.com">Email</a>
+  <a class="btn" id="head-cv" href="#" hidden><svg><use href="#i-down"/></svg><span>Download CV (PDF)</span></a>
+</div></header>
+
+<!-- ============ LANDING ============ -->
+<main data-page="home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <div class="eyebrow">Tony Baker · Auckland, New Zealand</div>
+      <h1>I build software that businesses run on. I have run the business too.</h1>
+      <p class="sub">AI engineer and software architect, and former Managing Director of TESLA Forecasting's Asia-Pacific business. Pick the profile that matches the role you are hiring for.</p>
+      <div class="actions">
+        <a class="btn lime" href="#engineering">AI Engineering profile <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn onforest" href="#executive">Executive profile <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-art"><span class="dot"></span><img src="data:image/jpeg;base64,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" alt="Tony Baker"></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Two profiles</div><h2>Start with the role you are hiring for.</h2></div>
+    <div class="doors">
+      <article class="door">
+        <div class="eyebrow">AI Engineering</div>
+        <h3>AI engineer and software architect.</h3>
+        <p>Hands-on design and build of AI agents and the production systems around them.</p>
+        <ul class="proof">
+          <li>Led delivery of an accounts payable AI agent. In the held-out test month, 99.5% of proposed invoice forwards matched the finance team's filing.</li>
+          <li>Built the Artami art marketplace as sole developer in under two months, including an MCP server with more than 60 tools.</li>
+          <li>Cut ensemble forecasting time at Yes Energy from about 25 minutes to under a minute.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#engineering">View profile <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="#"><svg><use href="#i-down"/></svg>AI Engineering CV (PDF)</a>
+        </div>
+      </article>
+      <article class="door">
+        <div class="eyebrow">Executive</div>
+        <h3>Managing director and technology leader.</h3>
+        <p>Running a regional software business: its P&amp;L, its team and its product decisions.</p>
+        <ul class="proof">
+          <li>Grew TESLA Forecasting's Asia-Pacific business from zero to 41 clients across six countries.</li>
+          <li>Reached approximately NZ$1.6 million in annual recurring revenue by January 2024.</li>
+          <li>Built a multidisciplinary team of 10 and retained every team member over a decade.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#executive">View profile <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn ghost" href="#"><svg><use href="#i-down"/></svg>Executive CV (PDF)</a>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Summary</div><h2>The short version.</h2></div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">24 yrs</div><div class="stat-label">with TESLA Forecasting and Yes Energy, from developer to Managing Director</div></div>
+      <div class="stat"><div class="stat-num">41</div><div class="stat-label">clients across six countries, grown from zero</div></div>
+      <div class="stat"><div class="stat-num">99.5%</div><div class="stat-label">of an AI agent's proposed invoice forwards matched the finance team's filing</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">of forecasting engineers adopted AI-assisted development</div></div>
+    </div>
+    <p class="source">Source: Tony's CVs, December 2026. Client count as at January 2024. The 99.5% figure is from a held-out test month.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Career</div><h2>Twenty-nine years in six steps.</h2></div>
+    <div class="glance">
+      <div><div class="yrs">1997 – 2002</div><div class="role">Software developer and engineer</div><div class="org">New Zealand and United Kingdom</div></div>
+      <div><div class="yrs">2002 – 2010</div><div class="role">Technical Manager</div><div class="org">TESLA Europe, London</div></div>
+      <div><div class="yrs">2010 – 2021</div><div class="role">Regional Director</div><div class="org">TESLA Asia Pacific, Auckland</div></div>
+      <div><div class="yrs">2021 – 2024</div><div class="role">Managing Director</div><div class="org">TESLA Asia Pacific, Auckland</div></div>
+      <div><div class="yrs">2024 – 2026</div><div class="role">Distinguished Engineer</div><div class="org">Yes Energy</div></div>
+      <div><div class="yrs">2026 – now</div><div class="role">AI contractor and Co-founder &amp; CTO</div><div class="org">AI New Zealand and Artami</div></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="ask">
+      <div>
+        <div class="eyebrow">Phase 2 concept</div>
+        <h3>Ask about Tony.</h3>
+        <p>An assistant that answers only from the CV content and names the role each answer came from. Its test questions and pass rate would be published on the site.</p>
+      </div>
+      <div>
+        <div class="ask-box"><span>Has Tony managed a P&amp;L?</span><span class="go">Ask</span></div>
+        <div class="chips"><span>What has he built with MCP?</span><span>Which markets has he sold into?</span><span>How does he evaluate an AI agent?</span></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ ENGINEERING ============ -->
+<main data-page="engineering" hidden>
+  <section class="hero"><div class="wrap">
+    <div>
+      <div class="eyebrow">AI Engineering profile</div>
+      <h1>AI engineer and software architect.</h1>
+      <p class="sub">I work directly with customers to identify where AI can help, test it against real data and build it into production systems.</p>
+      <div class="actions">
+        <a class="btn lime" href="#"><svg><use href="#i-down"/></svg>Download AI Engineering CV</a>
+        <a class="btn onforest" href="mailto:baker.tony@gmail.com">Email Tony</a>
+      </div>
+    </div>
+    <aside class="cv-card">
+      <span class="dot"></span>
+      <div class="eyebrow">Curriculum vitae</div>
+      <h3>AI Engineering CV.</h3>
+      <p>PDF, 2 pages. Updated December 2026.</p>
+      <a class="btn" href="#"><svg><use href="#i-down"/></svg>Download PDF</a>
+      <a class="alt" href="#executive">Hiring a leader? See the Executive profile</a>
+    </aside>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="stat-num">99.5%</div><div class="stat-label">of proposed invoice forwards matched the finance team's filing decisions</div></div>
+      <div class="stat"><div class="stat-num">60+</div><div class="stat-label">MCP tools that open the Artami marketplace to AI assistants</div></div>
+      <div class="stat"><div class="stat-num">&lt;1 min</div><div class="stat-label">ensemble forecasting time, down from about 25 minutes</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">of forecasting engineers adopted AI-assisted development</div></div>
+    </div>
+    <p class="source">Source: AI Engineering CV, December 2026. The 99.5% figure is from the held-out test month.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Selected work</div><h2>Three systems, start to finish.</h2></div>
+
+    <article class="case">
+      <div class="case-head"><div>
+        <div class="eyebrow">AI New Zealand · Technical Lead · Oct – Nov 2026</div>
+        <h3>Accounts payable AI agent.</h3>
+        <div class="tags"><span>Python</span><span>Azure Functions</span><span>Microsoft Graph</span><span>Azure AI Foundry</span><span>Entra ID</span><span>Azure SQL</span><span>Power BI</span></div>
+      </div></div>
+      <div class="diagram" role="img" aria-label="Flow: supplier mailbox, Python Azure Function, nine pre-model checks, Foundry model, confidence threshold, then either forward the PDF to the capture system or leave it for finance review. Every decision is logged to Azure SQL and shown in a Power BI work queue.">
+        <svg viewBox="0 0 1070 196" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#EFE9DD">
+            <rect x="0" y="34" width="160" height="60" rx="10"/>
+            <rect x="184" y="34" width="160" height="60" rx="10"/>
+            <rect x="368" y="34" width="160" height="60" rx="10"/>
+            <rect x="552" y="34" width="160" height="60" rx="10"/>
+            <rect x="920" y="72" width="150" height="50" rx="10"/>
+            <rect x="184" y="146" width="712" height="42" rx="10"/>
+          </g>
+          <rect x="736" y="34" width="160" height="60" rx="10" fill="#C8E36B"/>
+          <rect x="920" y="6" width="150" height="50" rx="10" fill="#16302A"/>
+          <g stroke="#2F7A5B" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M160 64h20M344 64h20M528 64h20M712 64h20"/>
+            <path d="M896 56l20-22M896 72l20 22"/>
+            <path d="M632 94v48" stroke-dasharray="4 5"/>
+          </g>
+          <g text-anchor="middle">
+            <text x="80" y="60" font-weight="700">Supplier</text><text x="80" y="77">mailbox</text>
+            <text x="264" y="60" font-weight="700">Python Azure Function</text><text x="264" y="77">reads mail through Graph</text>
+            <text x="448" y="60" font-weight="700">Nine pre-model checks</text><text x="448" y="77">malware, sender, injection</text>
+            <text x="632" y="60" font-weight="700">Foundry model</text><text x="632" y="77">classifies, no tools</text>
+            <text x="816" y="60" font-weight="700">Confidence threshold</text><text x="816" y="77">from token probabilities</text>
+            <text x="995" y="28" font-weight="700" style="fill:#fff">Forward PDF to</text><text x="995" y="44" style="fill:#C8E36B">capture system</text>
+            <text x="995" y="94" font-weight="700">Leave for</text><text x="995" y="110">finance review</text>
+            <text x="540" y="172"><tspan font-weight="700">Every decision logged in Azure SQL</tspan> and shown in a Power BI work queue for finance</text>
+          </g>
+        </svg>
+      </div>
+      <div class="case-grid">
+        <div><h4>Problem</h4><p>A New Zealand food exporter's finance team handles about 20,000 supplier invoices a year. The agent had to work with the team's existing capture system.</p></div>
+        <div><h4>Approach</h4><p>A Python Azure Function reads mail through Microsoft Graph. An Azure AI Foundry model classifies each email without access to tools. Python forwards eligible PDFs and leaves uncertain cases for finance.</p></div>
+        <div><h4>Safeguards</h4><p>Nine pre-model checks, including malware, sender verification, prompt injection and duplicate detection. A named approver for new suppliers and bank account changes. Mailbox access restricted with an Entra managed identity.</p></div>
+        <div><h4>Evaluation</h4><p>Tested against approximately 10,000 historical emails. Replaced the model's near-constant confidence score with token probabilities to set the threshold for automatic forwarding.</p></div>
+      </div>
+      <div class="callout"><div class="eyebrow">Result</div><p>In the held-out month, 99.5% of proposed invoice forwards matched the finance team's filing decisions. Model cost was about US$0.002 per email.</p></div>
+    </article>
+
+    <article class="case">
+      <div class="case-head"><div>
+        <div class="eyebrow">Artami · Co-founder &amp; CTO · Oct 2026 – present</div>
+        <h3>An art marketplace, built in under two months.</h3>
+        <div class="tags"><span>TypeScript</span><span>React Router</span><span>Postgres</span><span>Cloudflare Workers</span><span>Stripe Connect</span><span>MCP</span><span>Vitest</span><span>Playwright</span></div>
+      </div></div>
+      <div class="case-grid">
+        <div><h4>What it is</h4><p>A New Zealand marketplace where emerging artists sell original work direct to buyers. In final pre-launch testing.</p></div>
+        <div><h4>Build</h4><p>Sole developer of the whole marketplace: artist onboarding, listings, cart and checkout, courier shipping quotes, returns, refunds and artist payouts.</p></div>
+        <div><h4>Payments</h4><p>Stripe Connect holds each artist's money until the buyer confirms delivery. The business can adjust fraud and payout limits without a developer.</p></div>
+        <div><h4>AI features</h4><p>Plain-language search, a help assistant, drafted image descriptions and room previews. An MCP server with OAuth sign-in and more than 60 tools opens the marketplace to assistants such as Claude and ChatGPT.</p></div>
+      </div>
+      <div class="callout"><div class="eyebrow">How it was built</div><p>Directed AI coding agents (Claude Code, Codex, Cursor) throughout, backed by automated unit, database and browser tests. Delivered in five staged releases, each with sign-off.</p></div>
+    </article>
+
+    <article class="case">
+      <div class="case-head"><div>
+        <div class="eyebrow">Yes Energy · Distinguished Engineer · May 2024 – Aug 2026</div>
+        <h3>Forecasting services analysts run themselves.</h3>
+        <div class="tags"><span>Microservices</span><span>Performance</span><span>Azure DevOps</span><span>Vector search</span><span>RAG</span></div>
+      </div></div>
+      <div class="case-grid">
+        <div><h4>Problem</h4><p>Setting up a forecast took hours of coordination between teams.</p></div>
+        <div><h4>Approach</h4><p>Built microservices for setup, scheduling, aggregation and ensemble processing. Replaced thousands of lines of manual configuration with a small, automatically generated file.</p></div>
+        <div><h4>Performance</h4><p>Ensemble forecasting from about 25 minutes to under a minute. One API response from 140 seconds to 25 seconds. Database CPU demand down about 10–15% on a large production system.</p></div>
+        <div><h4>Applied AI</h4><p>Proof-of-concept chatbot for RTO Insider over approximately 20,000 energy news articles, with vector search, query rewriting and checks on retrieval quality and safety.</p></div>
+      </div>
+      <div class="callout"><div class="eyebrow">Result</div><p>Analysts configure forecasts in about 10 minutes. Every forecasting engineer in Asia-Pacific and the US adopted AI-assisted development.</p></div>
+    </article>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Technical skills</div><h2>What I work with.</h2></div>
+    <div class="skills">
+      <div class="skill-row"><h4>AI and evaluation</h4><div class="chips"><span>AI agents</span><span>RAG</span><span>Vector search</span><span>MCP</span><span>OpenAI APIs</span><span>Azure AI Foundry</span><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Evaluation datasets</span><span>Confidence thresholds</span></div></div>
+      <div class="skill-row"><h4>Engineering</h4><div class="chips"><span>Python</span><span>C#</span><span>.NET</span><span>TypeScript</span><span>React</span><span>Postgres</span><span>SQL Server</span><span>RabbitMQ</span><span>Event-driven microservices</span></div></div>
+      <div class="skill-row"><h4>Cloud and delivery</h4><div class="chips"><span>Azure Functions</span><span>Microsoft Graph</span><span>Entra ID</span><span>Cloudflare Workers</span><span>Clerk</span><span>Stripe Connect</span><span>Azure DevOps</span><span>CI/CD</span><span>Vitest</span><span>Playwright</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Career</div><h2>Where I have worked.</h2></div>
+    <div class="career">
+      <div class="career-row"><div class="when">Sep 2026 – present<br>Auckland</div><div><h4>Independent Contractor</h4><div class="org">AI New Zealand</div><p>Technical lead for the accounts payable AI agent, from process mapping through historical testing, shadow operation and trials.</p></div></div>
+      <div class="career-row"><div class="when">Oct 2026 – present<br>Auckland</div><div><h4>Co-founder &amp; CTO</h4><div class="org">Artami</div><p>Designed and built the whole marketplace as sole developer. Set product direction with the CEO.</p></div></div>
+      <div class="career-row"><div class="when">May 2024 – Aug 2026<br>Auckland / Remote</div><div><h4>Distinguished Engineer</h4><div class="org">Yes Energy</div><p>Forecasting microservices, performance work, a historical forecast migration tool, Azure DevOps pipelines and AI adoption across engineering teams.</p></div></div>
+      <div class="career-row"><div class="when">Mar 2021 – May 2024<br>Auckland</div><div><h4>Managing Director</h4><div class="org">TESLA Asia Pacific</div><p>Led a team of 10 and managed the regional P&amp;L. Continued writing production code while managing the business.</p></div></div>
+      <div class="career-row"><div class="when">Dec 2010 – Mar 2021<br>Auckland</div><div><h4>Regional Director</h4><div class="org">TESLA Asia Pacific</div><p>Established the New Zealand operation. Primary developer of TESLAWeb2, the web forecasting platform used by customers worldwide, from 2010 to 2023.</p></div></div>
+      <div class="career-row"><div class="when">Jul 2002 – Nov 2010<br>London</div><div><h4>Technical Manager</h4><div class="org">TESLA Europe Limited</div><p>Designed, developed and supported commercial electricity and gas forecasting applications in C++, C#, .NET and SQL Server.</p></div></div>
+      <div class="career-row"><div class="when">1997 – 2002</div><div><h4>Software Developer, Software Engineer and InstallShield Contractor</h4></div></div>
+    </div>
+    <p class="edu">Bachelor of Computing and Mathematical Sciences (First Class Honours), Computer Software Engineering, University of Waikato, 1999.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">This site</div><h2>How this site is built.</h2><p>Proposed for the build. The site should stand as a small example of the work.</p></div>
+    <div class="built">
+      <div><h4>Prerendered React Router and TypeScript.</h4><p>Every page is plain HTML first, so it loads fast and reads without JavaScript.</p></div>
+      <div><h4>Checked on every change.</h4><p>Automated tests, accessibility checks and a performance budget run before anything goes live.</p></div>
+      <div><h4>One content file.</h4><p>Each fact is written once and tagged for the profile it belongs to. The code is public on GitHub.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ EXECUTIVE ============ -->
+<main data-page="executive" hidden>
+  <section class="hero"><div class="wrap">
+    <div>
+      <div class="eyebrow">Executive profile</div>
+      <h1>Managing director and technology leader.</h1>
+      <p class="sub">I built and led TESLA Forecasting's Asia-Pacific business as Regional Director and Managing Director. I now advise businesses on where to invest in AI.</p>
+      <div class="actions">
+        <a class="btn lime" href="#"><svg><use href="#i-down"/></svg>Download Executive CV</a>
+        <a class="btn onforest" href="mailto:baker.tony@gmail.com">Email Tony</a>
+      </div>
+    </div>
+    <aside class="cv-card">
+      <span class="dot"></span>
+      <div class="eyebrow">Curriculum vitae</div>
+      <h3>Executive CV.</h3>
+      <p>PDF, 2 pages. Updated December 2026.</p>
+      <a class="btn" href="#"><svg><use href="#i-down"/></svg>Download PDF</a>
+      <a class="alt" href="#engineering">Hiring an engineer? See the AI Engineering profile</a>
+    </aside>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="stat-num">41</div><div class="stat-label">clients across six countries, grown from zero</div></div>
+      <div class="stat"><div class="stat-num">NZ$1.6M</div><div class="stat-label">approximate annual recurring revenue by January 2024</div></div>
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">people in a multidisciplinary team, every member retained over a decade</div></div>
+      <div class="stat"><div class="stat-num">5 yrs</div><div class="stat-label">forecasting contract with Transpower, New Zealand's electricity system operator</div></div>
+    </div>
+    <p class="source">Source: Executive CV, December 2026. The revenue figure is approximate.</p>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">TESLA Asia Pacific, 2010 – 2024</div><h2>Building the business.</h2></div>
+    <ol class="steps">
+      <li><div class="s-dot">1</div><div><h4>2010. Established the Asia-Pacific operation in New Zealand.</h4><p>Won major electricity retailers in New Zealand and Australia as forecasting clients. Recruited the local team across forecasting, software engineering, support and business development.</p></div></li>
+      <li><div class="s-dot">2</div><div><h4>Launched electricity demand forecasting in Japan.</h4><p>Worked with the Business Development Director to enter the market.</p></div></li>
+      <li><div class="s-dot">3</div><div><h4>2021. Became Managing Director.</h4><p>Ran the regional business across engineering, forecasting, sales and customer delivery. Set budgets, recruitment plans and sales targets in line with global priorities.</p></div></li>
+      <li><div class="s-dot">4</div><div><h4>Won a five-year contract with Transpower.</h4><p>Supplying demand forecasts for the national electricity market.</p></div></li>
+      <li><div class="s-dot">5</div><div><h4>2024. Led the region through acquisition by Yes Energy.</h4><p>Oversaw finance, payroll, contracts, HR and banking, then transferred these functions to Yes Energy.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Leadership</div><h2>How I lead.</h2></div>
+    <div class="findings">
+      <div class="finding"><div class="f-num">1</div><div><h4>I own the numbers.</h4><p>Managed the regional P&amp;L and approved six-figure budgets. Reported to the President of TESLA Forecasting.</p></div></div>
+      <div class="finding"><div class="f-num">2</div><div><h4>I help set the strategy.</h4><p>Developed regional strategy with the Business Development Director and presented it at annual executive meetings in the US and UK.</p></div></div>
+      <div class="finding"><div class="f-num">3</div><div><h4>I decide what gets built after listening.</h4><p>Chose which software features to build after consulting customers, internal teams and leaders in other offices.</p></div></div>
+      <div class="finding"><div class="f-num">4</div><div><h4>I keep good people.</h4><p>Built a multidisciplinary team of 10 and retained every team member over a decade.</p></div></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">AI strategy and adoption</div><h2>AI advice backed by delivery.</h2></div>
+    <div class="cols">
+      <div class="panel"><div class="eyebrow">Yes Energy · 2024 – 2026</div><h3>Adoption that reached every engineer.</h3><p>Achieved 100% adoption of AI-assisted development across forecasting engineering teams in Asia-Pacific and the US through workshops, coaching and practical guidance.</p></div>
+      <div class="panel"><div class="eyebrow">AI New Zealand and Artami · 2026 – present</div><h3>Product and commercial leadership.</h3><p>Lead product and technology for Artami, an online art marketplace, and advise the CEO on commercial priorities. Led delivery of an AI inbox agent for a food exporter processing about 20,000 supplier invoices a year.</p></div>
+    </div>
+    <div class="callout"><div class="eyebrow">Still close to the technology</div><p>Primary developer of TESLAWeb2, the forecasting platform used by customers worldwide, across both director roles from 2010 to 2023. <a href="#engineering"><strong>See the AI Engineering profile</strong></a>.</p></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Core skills</div><h2>What I bring.</h2></div>
+    <div class="skills">
+      <div class="skill-row"><h4>Leadership</h4><p>P&amp;L management, budgeting, recruitment, executive relationships and acquisition integration.</p></div>
+      <div class="skill-row"><h4>Product and strategy</h4><p>Product priorities, market entry, AI investment decisions and adoption planning.</p></div>
+      <div class="skill-row"><h4>Technology</h4><p>Software architecture, AI agents, retrieval-augmented generation, Python, C#/.NET, Azure and AWS.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">Career</div><h2>Where I have worked.</h2></div>
+    <div class="career">
+      <div class="career-row"><div class="when">Sep 2026 – present<br>Auckland</div><div><h4>Independent Contractor</h4><div class="org">AI New Zealand</div><p>Lead product and technology for Artami. Led delivery of an AI inbox agent for a New Zealand food exporter.</p></div></div>
+      <div class="career-row"><div class="when">May 2024 – Aug 2026<br>Auckland / Remote</div><div><h4>Distinguished Engineer</h4><div class="org">Yes Energy</div><p>Led adoption of AI-assisted development. Enabled analysts to set up forecasts in about 10 minutes instead of several hours.</p></div></div>
+      <div class="career-row"><div class="when">Mar 2021 – May 2024<br>Auckland</div><div><h4>Managing Director</h4><div class="org">TESLA Asia Pacific</div><p>Ran the regional business. Managed senior relationships with utilities, system operators, energy retailers and data providers.</p></div></div>
+      <div class="career-row"><div class="when">Dec 2010 – Mar 2021<br>Auckland</div><div><h4>Regional Director</h4><div class="org">TESLA Asia Pacific</div><p>Established the Asia-Pacific operation and worked with US and UK colleagues to deliver the service across time zones.</p></div></div>
+      <div class="career-row"><div class="when">Jul 2002 – Nov 2010<br>London</div><div><h4>Technical Manager</h4><div class="org">TESLA Europe Limited</div><p>Led development of electricity and gas forecasting software for a business whose clients served over 85% of the electricity market in England, Wales and Scotland.</p></div></div>
+      <div class="career-row"><div class="when">1997 – 2002</div><div><h4>Software Developer, Software Engineer and InstallShield Contractor</h4></div></div>
+    </div>
+    <p class="edu">Bachelor of Computing and Mathematical Sciences (First Class Honours), Computer Software Engineering, University of Waikato, 1999.</p>
+  </div></section>
+</main>
+
+<!-- Shared closing -->
+<div class="wrap">
+  <div class="cta">
+    <div><div class="cta-q">Want to talk about a role?</div><p>Email is the quickest way to reach me. I am based in Auckland.</p></div>
+    <div class="cta-contact">
+      <a href="mailto:baker.tony@gmail.com">baker.tony@gmail.com</a><br>
+      <a href="tel:+64201111721">+64 20 111 1721</a><br>
+      <a href="https://linkedin.com/in/tony-baker-nz">linkedin.com/in/tony-baker-nz</a>
+    </div>
+  </div>
+</div>
+<footer class="site-foot"><div class="wrap"><span>Tony Baker · tonybakercv.work</span><span>AI Engineering CV · Executive CV · How this site is built · GitHub</span></div></footer>
+
+<script>
+(function(){
+  var pages=['home','engineering','executive'];
+  var cvLabel={engineering:'AI Engineering CV (PDF)',executive:'Executive CV (PDF)'};
+  function show(){
+    var p=location.hash.replace('#','');
+    if(pages.indexOf(p)<0){ if(location.hash==='#'||location.hash==='') p=document.body.dataset.view||'home'; else return; }
+    document.body.dataset.view=p;
+    document.querySelectorAll('[data-page]').forEach(function(m){m.hidden=m.dataset.page!==p;});
+    document.querySelectorAll('.mockbar [data-nav]').forEach(function(a){
+      if(a.dataset.nav===p) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.switch [data-nav]').forEach(function(a){a.classList.toggle('on',a.dataset.nav===p);});
+    var cv=document.getElementById('head-cv');
+    cv.hidden=!cvLabel[p];
+    if(cvLabel[p]) cv.querySelector('span').textContent=cvLabel[p];
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href="#"]'); if(a) e.preventDefault();
+  });
+  window.addEventListener('hashchange',show);
+  show();
+})();
+</script>
+</body>
+</html>

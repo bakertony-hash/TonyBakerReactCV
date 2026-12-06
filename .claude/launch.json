@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site-dev",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "react-router", "dev", "--host", "127.0.0.1", "--port", "5183", "--strictPort"],
+      "port": 5183
+    },
+    {
+      "name": "site-built",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "sirv", "build/client", "--dev", "--single", "404.html", "--host", "127.0.0.1", "--port", "4183"],
+      "port": 4183
+    },
+    {
+      "name": "mockups",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "5188", "--bind", "127.0.0.1", "--directory", "docs/mockups"],
+      "port": 5188
+    }
+  ]
+}
