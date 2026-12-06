@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { contact, person, profileList, site } from "../content/cv";
 import { ArrowIcon, CvLink, LinkedInIcon, MailIcon, PhoneIcon } from "./parts";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -102,6 +103,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               GitHub
             </a>
           </nav>
+          <ThemeSwitch />
         </div>
       </footer>
     </>

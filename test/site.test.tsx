@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { createRoutesStub, Outlet } from "react-router";
 import { SiteShell } from "../app/components/SiteShell";
+import { themeScript } from "../app/components/ThemeSwitch";
 import {
   caseStudies,
   executive,
@@ -226,6 +227,41 @@ describe("navigation and contact", () => {
       "href",
       `https://${person.linkedin}`,
     );
+  });
+
+  it("follows the device theme until a visitor picks one, and remembers the choice", async () => {
+    const user = userEvent.setup();
+    const root = document.documentElement;
+    renderSite("/");
+
+    const switcher = within(screen.getByRole("group", { name: "Theme" }));
+    expect(switcher.getByRole("radio", { name: "System" })).toBeChecked();
+    expect(root.dataset.theme).toBeUndefined();
+
+    await user.click(switcher.getByRole("radio", { name: "Dark" }));
+    expect(root.dataset.theme).toBe("dark");
+    expect(localStorage.getItem("theme")).toBe("dark");
+
+    await user.click(switcher.getByRole("radio", { name: "System" }));
+    expect(root.dataset.theme).toBeUndefined();
+    expect(localStorage.getItem("theme")).toBeNull();
+  });
+
+  it("applies a saved theme before the page paints", () => {
+    const root = document.documentElement;
+    localStorage.setItem("theme", "light");
+    try {
+      new Function(themeScript)();
+      expect(root.dataset.theme).toBe("light");
+
+      delete root.dataset.theme;
+      localStorage.setItem("theme", "not-a-theme");
+      new Function(themeScript)();
+      expect(root.dataset.theme).toBeUndefined();
+    } finally {
+      localStorage.removeItem("theme");
+      delete root.dataset.theme;
+    }
   });
 
   it("offers a way back from an unknown address", () => {
