@@ -168,6 +168,25 @@ h2 {
   align-items: center;
   gap: 20px;
   height: var(--head-height);
+  /* Tab through the header in the order it is shown, where the browser supports it. */
+  reading-flow: flex-visual;
+}
+
+/* On wide screens the bar's children sit in the one header row: brand, profiles, contact, CV. */
+.head-bar {
+  display: contents;
+}
+
+.switch {
+  order: 1;
+}
+
+.head-links {
+  order: 2;
+}
+
+.head-cv {
+  order: 3;
 }
 
 .brand {
@@ -1003,6 +1022,10 @@ h2 {
   color: var(--muted);
 }
 
+.foot-about {
+  max-width: 520px;
+}
+
 .site-foot nav {
   display: flex;
   gap: 18px;
@@ -1248,16 +1271,26 @@ h2 {
   }
 }
 
-/* Phones: the header takes two rows. Brand, contact icons and CV button on top, the two profile buttons below. */
+/* Phones: the header takes two rows. Only the top row (brand, contact icons and CV button) stays
+   at the top of the screen; the two profile buttons below it scroll away with the page.
+   display: contents lets the bar stick against the whole page rather than inside the header. */
 @media (max-width: 560px) {
-  :root {
-    --head-height: 112px;
+  .site-head,
+  .site-head .wrap {
+    display: contents;
   }
 
-  .site-head .wrap {
-    flex-wrap: wrap;
-    align-content: center;
-    row-gap: 8px;
+  .head-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--head-height);
+    padding: 0 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
   }
 
   .head-links {
@@ -1265,11 +1298,11 @@ h2 {
   }
 
   .switch {
-    order: 1;
-    flex-basis: 100%;
-    margin-left: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
   }
 }
 

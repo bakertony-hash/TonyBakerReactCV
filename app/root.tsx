@@ -2,6 +2,7 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
 import "./styles.css";
 
+import { Analytics } from "@vercel/analytics/react";
 import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
@@ -36,6 +37,8 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
         <ScrollRestoration />
         <Scripts />
+        {/* Vercel Web Analytics: cookieless page views, counted on each route change. */}
+        <Analytics />
       </body>
     </html>
   );
