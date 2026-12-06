@@ -96,7 +96,6 @@ export default function Home() {
             <p className="sub">{home.intro}</p>
           </div>
           <div className="hero-art">
-            <span className="dot" aria-hidden="true" />
             <img src={person.photo} alt={person.name} width="270" height="270" />
           </div>
         </div>
