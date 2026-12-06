@@ -162,7 +162,6 @@ export function ProfileHero({ profile }: { profile: Profile }) {
           </div>
         </div>
         <aside className="cv-card" aria-label={profile.cv.label}>
-          <span className="dot" aria-hidden="true" />
           <p className="eyebrow">Curriculum vitae</p>
           <h2>{profile.cv.label}.</h2>
           <p>{cvDetails(profile.cv)}</p>

@@ -81,8 +81,8 @@ export type Profile = {
   name: string;
   headline: string;
   intro: string;
-  /** Card on the landing page. */
-  door: { summary: string; proof: string[] };
+  /** Tab on the landing page. `action` is the button that opens the profile page. */
+  door: { summary: string; action: string; proof: string[] };
   cv: { label: string; file: string; pages: number; bytes: number; updated: string };
   stats: StatGroup;
   otherProfilePrompt: string;
@@ -100,6 +100,7 @@ export const profiles: Record<ProfileId, Profile> = {
     door: {
       summary:
         "Hands-on design and build of AI agents and the production systems around them.",
+      action: "Case studies and career",
       proof: [
         "Led delivery of an accounts payable AI agent. In the held-out test month, 99.5% of proposed invoice forwards matched the finance team's filing decisions.",
         "Built the Artami art marketplace as sole developer in less than two months, including an MCP server with more than 60 tools.",
@@ -130,6 +131,7 @@ export const profiles: Record<ProfileId, Profile> = {
     door: {
       summary:
         "Running a regional software business: its P&L, its team and its product decisions.",
+      action: "Track record and career",
       proof: [
         "Grew TESLA Forecasting's Asia-Pacific business from zero to 41 clients across six countries.",
         "Reached approximately NZ$1.6 million in annual recurring revenue by January 2024.",

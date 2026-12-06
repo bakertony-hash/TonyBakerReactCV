@@ -66,8 +66,8 @@ function ProfileTabs() {
             <h3>{profile.headline}</h3>
             <p>{profile.door.summary}</p>
             <div className="actions">
-              <Link className="btn" to={profile.path} aria-label={`View profile: ${profile.name}`}>
-                View profile <ArrowIcon />
+              <Link className="btn" to={profile.path}>
+                {profile.door.action} <ArrowIcon />
               </Link>
               <CvLink className="btn btn--ghost" cv={profile.cv}>
                 {profile.cv.label} (PDF)
@@ -96,7 +96,6 @@ export default function Home() {
             <p className="sub">{home.intro}</p>
           </div>
           <div className="hero-art">
-            <span className="dot" aria-hidden="true" />
             <img src={person.photo} alt={person.name} width="270" height="270" />
           </div>
         </div>
