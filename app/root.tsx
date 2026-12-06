@@ -14,6 +14,7 @@ import {
 import type { Route } from "./+types/root";
 import { SiteShell } from "./components/SiteShell";
 import { NotFound } from "./components/NotFound";
+import { themeScript } from "./components/ThemeSwitch";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -21,10 +22,12 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-NZ">
+    // The theme script below may set data-theme before React hydrates.
+    <html lang="en-NZ" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <meta name="theme-color" content="#16302A" />
         <Meta />
         <Links />

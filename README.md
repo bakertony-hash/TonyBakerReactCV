@@ -108,7 +108,7 @@ Run `python scripts/make-images.py` after you replace the headshot or change a p
 - **Discovery checks (`test/discovery.test.ts`).** The structured data names the right person, employers and profiles, and the text copies carry every figure, job and link.
 - **Build check (`scripts/check-build.mjs`).** Confirms every page was prerendered with a heading, title, canonical link and valid structured data, that the three text copies were built, that every local link resolves to a file, and that JavaScript and CSS stay inside the size budget (135 KB and 12 KB gzipped).
 
-The axe scan in the tests cannot measure colour contrast, because the test environment does not render. If you change colours or put text on a new background, check contrast in a browser.
+The axe scan in the tests cannot measure colour contrast, because the test environment does not render. If you change colours or put text on a new background, check contrast in a browser, in both themes.
 
 ## Deploy
 
@@ -129,7 +129,9 @@ Before you merge to `main`, open the preview deployment and check the three page
 ## Change the design
 
 - Colours and fonts: the tokens at the top of `app/styles.css`. The Grounded system fixes these. Lime is used only on forest backgrounds or as a shape, never as text on white.
-- Layout breakpoint: one, at 900 px, at the bottom of `app/styles.css`.
+- Light and dark themes: each theme-dependent token is a `light-dark(light, dark)` pair, so a colour change is made once, in the token. Use `--accent` for small accent text and icons, and `--primary` with `--on-primary` for buttons and selected states. `--forest`, `--green` and `--lime` are the same in both themes.
+- Theme choice: the footer switch (`app/components/ThemeSwitch.tsx`) offers System, Light and Dark. System is the default and follows the device. A Light or Dark choice is saved in the browser's `localStorage` under `theme`, and a small script in `app/root.tsx` applies it before the page paints. Printing always uses the light theme.
+- Layout breakpoints: 900 px (narrow layout) and 560 px (two-row phone header), at the bottom of `app/styles.css`.
 - A new page: add it to `app/routes.ts`, to `prerender` in `react-router.config.ts`, to `public/sitemap.xml` and to the page list in `scripts/check-build.mjs`.
 
 ## History
