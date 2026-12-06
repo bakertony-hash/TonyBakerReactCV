@@ -102,7 +102,7 @@ describe("profile detail in Markdown", () => {
     expect(markdown).toContain(profiles.executive.intro);
   });
 
-  // The startup work is described as an advisory project, not a current CTO job.
+  // The startup advisory is its own role, but the startup is not named and there is no CTO title.
   it("names neither the startup nor a CTO title in either profile", () => {
     for (const id of ["engineering", "executive"] as const) {
       const markdown = profileMarkdown(id);

@@ -169,7 +169,7 @@ export const home = {
     { years: "2010 – 2021", role: "Regional Director", org: "TESLA Asia Pacific, Auckland" },
     { years: "2021 – 2024", role: "Managing Director", org: "TESLA Asia Pacific, Auckland" },
     { years: "2024 – 2026", role: "Distinguished Engineer", org: "Yes Energy" },
-    { years: "2026 – now", role: "Independent contractor and advisor", org: "AI New Zealand" },
+    { years: "2026 – now", role: "Independent contractor and startup advisor", org: "AI New Zealand and an art marketplace startup" },
   ],
   meta: {
     title: "Tony Baker | AI Engineer and Technology Leader",
@@ -246,7 +246,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "marketplace",
-    eyebrow: "AI New Zealand · Advisor to the CEO and Technical Lead · Oct 2026 – present",
+    eyebrow: "Advisor to the CEO and Technical Lead · Oct 2026 – present",
     title: "An art marketplace, built in less than two months.",
     tags: [
       "TypeScript",
@@ -419,6 +419,18 @@ export const careerTitle = "Where I have worked.";
 
 export const roles: Role[] = [
   {
+    id: "art-marketplace",
+    title: "Advisor to the CEO and Technical Lead",
+    period: "Oct 2026 – present",
+    place: "Auckland",
+    summary: {
+      engineering:
+        "B2C art marketplace startup. Built the whole marketplace as sole developer in less than two months, and advise the CEO on strategy and product direction.",
+      executive:
+        "B2C art marketplace startup. Advise the CEO on strategy across marketing, finance, customer support and operations, and lead development and management of the platform and product.",
+    },
+  },
+  {
     id: "ai-new-zealand",
     title: "Independent Contractor",
     org: "AI New Zealand",
@@ -426,9 +438,9 @@ export const roles: Role[] = [
     place: "Auckland",
     summary: {
       engineering:
-        "Technical lead for the accounts payable AI agent, from mapping the finance process through to trials. Advisor to the CEO and technical lead for a B2C art marketplace startup, built as sole developer.",
+        "Technical lead for the accounts payable AI agent, from mapping the finance process through to trials.",
       executive:
-        "Advisor to the CEO of a B2C startup building an AI-enabled art marketplace. Led delivery of an AI inbox agent for a New Zealand food exporter.",
+        "Led delivery of an AI inbox agent for a New Zealand food exporter processing about 20,000 supplier invoices a year.",
     },
   },
   {
@@ -547,9 +559,9 @@ export const executive = {
       text: "Achieved 100% adoption of AI-assisted development across forecasting engineering teams in Asia-Pacific and the US through workshops, coaching and practical guidance.",
     },
     {
-      eyebrow: "AI New Zealand · 2026 – present",
+      eyebrow: "Independent work · 2026 – present",
       title: "Product and commercial leadership.",
-      text: "Advisor to the CEO of a B2C startup building an AI-enabled art marketplace, leading the platform and product and contributing to strategy. Led delivery of an AI inbox agent for a New Zealand food exporter processing about 20,000 supplier invoices a year.",
+      text: "Advise the CEO of a startup building an AI-enabled art marketplace, and lead its platform and product. As an independent contractor with AI New Zealand, led delivery of an AI inbox agent for a food exporter processing about 20,000 supplier invoices a year.",
     },
   ],
   techNote: {
