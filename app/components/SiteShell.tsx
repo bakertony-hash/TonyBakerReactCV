@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { contact, person, profileList, site } from "../content/cv";
-import { CvLink, LinkedInIcon, MailIcon, PhoneIcon } from "./parts";
+import { ArrowIcon, CvLink, LinkedInIcon, MailIcon, PhoneIcon } from "./parts";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -26,6 +26,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             {profileList.map((profile) => (
               <NavLink key={profile.id} to={profile.path}>
                 {profile.name}
+                <ArrowIcon />
               </NavLink>
             ))}
           </nav>
