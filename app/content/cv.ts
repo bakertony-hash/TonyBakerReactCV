@@ -32,10 +32,6 @@ export const person = {
 export type Fact = { value: string; label: string };
 
 export const facts = {
-  tenure: {
-    value: "24 yrs",
-    label: "with TESLA Forecasting and Yes Energy, in London and Auckland",
-  },
   clients: {
     value: "41",
     label: "clients across six countries, grown from zero",
@@ -49,8 +45,8 @@ export const facts = {
     label: "people in a multidisciplinary team, every member retained over a decade",
   },
   transpower: {
-    value: "5 yrs",
-    label: "forecasting contract with Transpower, New Zealand's electricity system operator",
+    value: "7 figures",
+    label: "five-year forecasting contract with Transpower, New Zealand's electricity system operator",
   },
   invoiceMatch: {
     value: "99.5%",
@@ -58,7 +54,7 @@ export const facts = {
   },
   mcpTools: {
     value: "60+",
-    label: "MCP tools that open the Artami marketplace to AI assistants",
+    label: "MCP tools that open an art marketplace to AI assistants",
   },
   ensembleTime: {
     value: "<1 min",
@@ -103,7 +99,7 @@ export const profiles: Record<ProfileId, Profile> = {
       action: "Case studies and career",
       proof: [
         "Led delivery of an accounts payable AI agent. In the held-out test month, 99.5% of proposed invoice forwards matched the finance team's filing decisions.",
-        "Built the Artami art marketplace as sole developer in less than two months, including an MCP server with more than 60 tools.",
+        "Built a startup's art marketplace as sole developer in less than two months, including an MCP server with more than 60 tools.",
         "Cut ensemble forecasting time at Yes Energy from about 25 minutes to under a minute.",
       ],
     },
@@ -127,7 +123,7 @@ export const profiles: Record<ProfileId, Profile> = {
     name: "Executive",
     headline: "Managing director and technology leader.",
     intro:
-      "I built and led TESLA Forecasting's Asia-Pacific business as Regional Director and Managing Director. I now advise businesses on where to invest in AI.",
+      "I built and led TESLA Forecasting's Asia-Pacific business as Regional Director and Managing Director. I decide what to build from customer, market and commercial needs, and now advise businesses on where to invest in AI.",
     door: {
       summary:
         "Running a regional software business: its P&L, its team and its product decisions.",
@@ -162,18 +158,18 @@ export const home = {
     "AI engineer and software architect, and former Managing Director of TESLA Forecasting's Asia-Pacific business. Pick the profile that matches the role you are hiring for.",
   doorsTitle: "Start with the role you are hiring for.",
   stats: {
-    facts: ["tenure", "clients", "invoiceMatch", "aiAdoption"],
+    facts: ["clients", "revenue", "invoiceMatch", "aiAdoption"],
     source:
-      "Source: Tony's CVs. Client count as at January 2024. The 99.5% figure is from a held-out test month.",
+      "Source: Tony's CVs. Client count and revenue as at January 2024. The 99.5% figure is from testing on a month of real emails.",
   } satisfies StatGroup,
-  glanceTitle: "Twenty-nine years in six steps.",
+  glanceTitle: "My career in six steps.",
   glance: [
     { years: "1997 – 2002", role: "Software developer and engineer", org: "New Zealand and United Kingdom" },
     { years: "2002 – 2010", role: "Technical Manager", org: "TESLA Europe, London" },
     { years: "2010 – 2021", role: "Regional Director", org: "TESLA Asia Pacific, Auckland" },
     { years: "2021 – 2024", role: "Managing Director", org: "TESLA Asia Pacific, Auckland" },
     { years: "2024 – 2026", role: "Distinguished Engineer", org: "Yes Energy" },
-    { years: "2026 – now", role: "AI contractor and Co-founder & CTO", org: "AI New Zealand and Artami" },
+    { years: "2026 – now", role: "Independent contractor and advisor", org: "AI New Zealand" },
   ],
   meta: {
     title: "Tony Baker | AI Engineer and Technology Leader",
@@ -249,8 +245,8 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    id: "artami",
-    eyebrow: "Artami · Co-founder & CTO · Oct 2026 – present",
+    id: "marketplace",
+    eyebrow: "AI New Zealand · Advisor to the CEO and Technical Lead · Oct 2026 – present",
     title: "An art marketplace, built in less than two months.",
     tags: [
       "TypeScript",
@@ -265,7 +261,7 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         label: "What it is",
-        text: "A New Zealand marketplace where emerging artists sell original work direct to buyers. In final pre-launch testing.",
+        text: "A B2C startup's New Zealand marketplace where emerging artists sell original work direct to buyers. In final pre-launch testing. I also advise the CEO on strategy across marketing, finance, customer support and operations.",
       },
       {
         label: "Build",
@@ -430,21 +426,9 @@ export const roles: Role[] = [
     place: "Auckland",
     summary: {
       engineering:
-        "Technical lead for the accounts payable AI agent, from mapping the finance process through historical testing, shadow operation and trials.",
+        "Technical lead for the accounts payable AI agent, from mapping the finance process through to trials. Advisor to the CEO and technical lead for a B2C art marketplace startup, built as sole developer.",
       executive:
-        "Lead product and technology for Artami, an online art marketplace. Led delivery of an AI inbox agent for a New Zealand food exporter.",
-    },
-  },
-  {
-    id: "artami",
-    title: "Co-founder & CTO",
-    org: "Artami",
-    period: "Oct 2026 – present",
-    place: "Auckland",
-    only: "engineering",
-    summary: {
-      engineering:
-        "Designed and built the whole marketplace as sole developer. Set product direction with the CEO.",
+        "Advisor to the CEO of a B2C startup building an AI-enabled art marketplace. Led delivery of an AI inbox agent for a New Zealand food exporter.",
     },
   },
   {
@@ -470,7 +454,7 @@ export const roles: Role[] = [
       engineering:
         "Led a team of 10 and managed the regional P&L. Continued writing production code while managing the business.",
       executive:
-        "Ran the regional business across engineering, forecasting, sales and customer delivery. Managed senior relationships with utilities, system operators, energy retailers and data providers.",
+        "Ran the regional business and its P&L. Across both director roles, grew annual recurring revenue from zero to approximately NZ$1.6 million. Won a seven-figure, five-year contract with Transpower.",
     },
   },
   {
@@ -481,9 +465,9 @@ export const roles: Role[] = [
     place: "Auckland",
     summary: {
       engineering:
-        "Established the New Zealand operation. Primary developer of TESLAWeb2, the web forecasting platform used by customers worldwide, from 2010 to 2023.",
+        "Established the Asia-Pacific operation and grew recurring revenue by about 40% a year over 10 years. Primary developer of TESLAWeb2, the web forecasting platform used by customers worldwide, from 2010 to 2023.",
       executive:
-        "Established the Asia-Pacific operation in New Zealand. Worked with US and UK colleagues to deliver the service across time zones.",
+        "Established the Asia-Pacific operation and grew recurring revenue by about 40% a year over 10 years. Won system operators, generators, retailers and traders in New Zealand and Australia as clients.",
     },
   },
   {
@@ -517,7 +501,7 @@ export const executive = {
   milestones: [
     {
       title: "2010. Established the Asia-Pacific operation in New Zealand.",
-      text: "Won major electricity retailers in New Zealand and Australia as forecasting clients. Recruited the local team across forecasting, software engineering, support and business development.",
+      text: "Won system operators, generators, retailers and traders in New Zealand and Australia as forecasting clients, and grew recurring revenue by about 40% a year. Built the local team from scratch, with no resignations over the decade.",
     },
     {
       title: "Launched electricity demand forecasting in Japan.",
@@ -528,12 +512,12 @@ export const executive = {
       text: "Ran the regional business across engineering, forecasting, sales and customer delivery. Set budgets, recruitment plans and sales targets in line with global priorities.",
     },
     {
-      title: "Won a five-year contract with Transpower.",
+      title: "Won a seven-figure, five-year contract with Transpower.",
       text: "Supplying demand forecasts for the national electricity market.",
     },
     {
       title: "2024. Yes Energy acquired the business.",
-      text: "Oversaw finance, payroll, contracts, HR and banking, then transferred these functions to Yes Energy after the acquisition.",
+      text: "By then the business had 41 clients across six countries and approximately NZ$1.6 million in annual recurring revenue. Transferred finance, payroll, contracts, HR and banking to Yes Energy within six months.",
     },
   ],
   leadershipTitle: "How I lead.",
@@ -565,7 +549,7 @@ export const executive = {
     {
       eyebrow: "AI New Zealand · 2026 – present",
       title: "Product and commercial leadership.",
-      text: "Lead product and technology for Artami, an online art marketplace, and advise the CEO on commercial priorities. Led delivery of an AI inbox agent for a New Zealand food exporter processing about 20,000 supplier invoices a year.",
+      text: "Advisor to the CEO of a B2C startup building an AI-enabled art marketplace, leading the platform and product and contributing to strategy. Led delivery of an AI inbox agent for a New Zealand food exporter processing about 20,000 supplier invoices a year.",
     },
   ],
   techNote: {

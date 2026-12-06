@@ -172,15 +172,15 @@ describe("profile content", () => {
     expect(titles).toEqual(executive.milestones.map((milestone) => milestone.title));
   });
 
-  it("lists the Artami role in the engineering career only", () => {
-    const { unmount } = renderSite("/engineering");
+  it("shows the startup work under Independent Contractor, with no separate CTO role", () => {
     const career = () => within(screen.getByRole("region", { name: "Where I have worked." }));
-    expect(career().getByRole("heading", { name: "Co-founder & CTO" })).toBeInTheDocument();
-    unmount();
-
-    renderSite("/executive");
-    expect(career().queryByRole("heading", { name: "Co-founder & CTO" })).not.toBeInTheDocument();
-    expect(career().getByRole("heading", { name: "Managing Director" })).toBeInTheDocument();
+    for (const path of ["/engineering", "/executive"]) {
+      const { unmount } = renderSite(path);
+      expect(career().getByRole("heading", { name: "Independent Contractor" })).toBeInTheDocument();
+      expect(career().queryByRole("heading", { name: /CTO/ })).not.toBeInTheDocument();
+      expect(career().getByRole("heading", { name: "Managing Director" })).toBeInTheDocument();
+      unmount();
+    }
   });
 });
 

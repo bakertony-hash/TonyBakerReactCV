@@ -39,7 +39,7 @@ describe("structured data", () => {
 
     expect(who.name).toBe(person.name);
     expect(names(who.hasOccupation)).toEqual(["AI Engineer and Software Architect", "Managing Director"]);
-    expect(names(who.worksFor)).toEqual(["AI New Zealand", "Artami"]);
+    expect(names(who.worksFor)).toEqual(["AI New Zealand"]);
     expect(names(who.alumniOf)).toEqual([
       "University of Waikato",
       "Yes Energy",
@@ -95,11 +95,19 @@ describe("profile detail in Markdown", () => {
     for (const study of caseStudies) expect(markdown).toContain(study.outcome.text);
   });
 
-  it("includes every milestone in the executive copy, and not the Artami job", () => {
+  it("includes every milestone in the executive copy", () => {
     const markdown = profileMarkdown("executive");
 
     for (const milestone of executive.milestones) expect(markdown).toContain(milestone.title);
-    expect(markdown).not.toContain("Co-founder & CTO");
     expect(markdown).toContain(profiles.executive.intro);
+  });
+
+  // The startup work is described as an advisory project, not a current CTO job.
+  it("names neither the startup nor a CTO title in either profile", () => {
+    for (const id of ["engineering", "executive"] as const) {
+      const markdown = profileMarkdown(id);
+      expect(markdown).not.toContain("Artami");
+      expect(markdown).not.toContain("CTO");
+    }
   });
 });
