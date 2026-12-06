@@ -66,8 +66,8 @@ function ProfileTabs() {
             <h3>{profile.headline}</h3>
             <p>{profile.door.summary}</p>
             <div className="actions">
-              <Link className="btn" to={profile.path} aria-label={`View profile: ${profile.name}`}>
-                View profile <ArrowIcon />
+              <Link className="btn" to={profile.path}>
+                {profile.door.action} <ArrowIcon />
               </Link>
               <CvLink className="btn btn--ghost" cv={profile.cv}>
                 {profile.cv.label} (PDF)

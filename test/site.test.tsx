@@ -66,7 +66,7 @@ describe("landing page", () => {
     const panel = within(screen.getByRole("tabpanel", { name: profile.name }));
     expect(panel.getByRole("heading", { name: profile.headline })).toBeInTheDocument();
     for (const line of profile.door.proof) expect(panel.getByText(line)).toBeInTheDocument();
-    expect(panel.getByRole("link", { name: `View profile: ${profile.name}` })).toHaveAttribute(
+    expect(panel.getByRole("link", { name: profile.door.action })).toHaveAttribute(
       "href",
       profile.path,
     );
