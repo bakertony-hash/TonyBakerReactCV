@@ -14,7 +14,7 @@ export const person = {
   name: "Tony Baker",
   monogram: "TB",
   location: "Auckland, New Zealand",
-  email: "baker.tony@gmail.com",
+  email: "tony@tonybaker.co.nz",
   phone: "+64 20 111 1721",
   linkedin: "linkedin.com/in/tony-baker-nz",
   github: "github.com/bakertony-hash",
