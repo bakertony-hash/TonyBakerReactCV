@@ -91,9 +91,9 @@ export default function Home() {
       <section className="hero hero--home" aria-labelledby="page-title">
         <div className="wrap">
           <div>
-            <p className="eyebrow">{home.eyebrow}</p>
             <h1 id="page-title">{home.headline}</h1>
             <p className="sub">{home.intro}</p>
+            <p className="meta">{home.location}</p>
           </div>
           <div className="hero-art">
             <img src={person.photo} alt={person.name} width="270" height="270" />
@@ -103,21 +103,21 @@ export default function Home() {
 
       <section className="section" aria-labelledby="doors-title">
         <div className="wrap">
-          <SectionHead id="doors-title" eyebrow="Two profiles" title={home.doorsTitle} />
+          <SectionHead id="doors-title" title={home.doorsTitle} />
           <ProfileTabs />
         </div>
       </section>
 
       <section className="section" aria-labelledby="summary-title">
         <div className="wrap">
-          <SectionHead id="summary-title" eyebrow="Summary" title="The short version." />
+          <SectionHead id="summary-title" title="The short version." />
           <Stats group={home.stats} label="Summary figures" />
         </div>
       </section>
 
       <section className="section" aria-labelledby="glance-title">
         <div className="wrap">
-          <SectionHead id="glance-title" eyebrow="Career" title={home.glanceTitle} />
+          <SectionHead id="glance-title" title={home.glanceTitle} />
           <ol className="glance">
             {home.glance.map((step) => (
               <li key={step.years}>

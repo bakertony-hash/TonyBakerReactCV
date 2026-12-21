@@ -116,12 +116,9 @@ h2 {
   font-size: 34px;
 }
 
-.eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--accent);
+.meta {
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .source {
@@ -139,11 +136,7 @@ h2 {
   max-width: 760px;
 }
 
-.section-head h2 {
-  margin-top: 6px;
-}
-
-.section-head p:not(.eyebrow) {
+.section-head p {
   margin-top: 10px;
   color: var(--muted);
 }
@@ -373,14 +366,16 @@ h2 {
   grid-template-columns: 1fr;
 }
 
-.hero .eyebrow {
+.hero .meta {
+  margin-top: 18px;
+  font-size: 15px;
   color: var(--lime);
 }
 
 .hero h1 {
   font-size: 52px;
   line-height: 1.04;
-  margin: 14px 0 18px;
+  margin: 0 0 18px;
   color: #fff;
 }
 
@@ -419,16 +414,12 @@ h2 {
   padding: 26px;
 }
 
-.hero .cv-card .eyebrow {
-  color: var(--accent);
-}
-
 .cv-card h2 {
   font-size: 22px;
-  margin: 6px 0 4px;
+  margin: 0 0 4px;
 }
 
-.cv-card p:not(.eyebrow) {
+.cv-card p {
   font-size: 13px;
   color: var(--muted);
 }
@@ -654,7 +645,10 @@ h2 {
 
 .case > h3 {
   font-size: 28px;
-  margin-top: 8px;
+}
+
+.case > .meta {
+  margin-top: 6px;
 }
 
 .case > .chips {
@@ -921,10 +915,14 @@ h2 {
 
 .panel h3 {
   font-size: 22px;
-  margin: 6px 0 10px;
+  margin: 0 0 6px;
 }
 
-.panel p:not(.eyebrow) {
+.panel .meta {
+  margin-bottom: 10px;
+}
+
+.panel p:not(.meta) {
   font-size: 15px;
 }
 

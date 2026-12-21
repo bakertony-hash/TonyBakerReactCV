@@ -61,11 +61,11 @@ export default function Engineering() {
 
       <section className="section" aria-labelledby="work-title">
         <div className="wrap">
-          <SectionHead id="work-title" eyebrow="Selected work" title={caseStudiesTitle} />
+          <SectionHead id="work-title" title={caseStudiesTitle} />
           {caseStudies.map((study) => (
             <article key={study.id} className="case" aria-labelledby={`case-${study.id}`}>
-              <p className="eyebrow">{study.eyebrow}</p>
               <h3 id={`case-${study.id}`}>{study.title}</h3>
+              <p className="meta">{study.context}</p>
               <ul className="chips" aria-label="Technologies">
                 {study.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
@@ -94,7 +94,7 @@ export default function Engineering() {
 
       <section id="site" className="section" aria-labelledby="site-title">
         <div className="wrap">
-          <SectionHead id="site-title" eyebrow="This site" title={builtTitle} />
+          <SectionHead id="site-title" title={builtTitle} />
           <div className="built">
             {built.map((item) => (
               <div key={item.title}>

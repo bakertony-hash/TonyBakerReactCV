@@ -24,8 +24,8 @@ export default function Executive() {
         <div className="wrap">
           <SectionHead
             id="milestones-title"
-            eyebrow={executive.milestonesEyebrow}
             title={executive.milestonesTitle}
+            text={executive.milestonesContext}
           />
           <ol className="steps">
             {executive.milestones.map((milestone, index) => (
@@ -45,7 +45,7 @@ export default function Executive() {
 
       <section className="section" aria-labelledby="leadership-title">
         <div className="wrap">
-          <SectionHead id="leadership-title" eyebrow="Leadership" title={executive.leadershipTitle} />
+          <SectionHead id="leadership-title" title={executive.leadershipTitle} />
           <ol className="findings">
             {executive.leadership.map((item, index) => (
               <li key={item.title}>
@@ -64,12 +64,12 @@ export default function Executive() {
 
       <section className="section" aria-labelledby="ai-title">
         <div className="wrap">
-          <SectionHead id="ai-title" eyebrow="AI strategy and adoption" title={executive.aiTitle} />
+          <SectionHead id="ai-title" title={executive.aiTitle} />
           <div className="cols">
             {executive.aiPanels.map((panel) => (
               <article key={panel.title} className="panel">
-                <p className="eyebrow">{panel.eyebrow}</p>
                 <h3>{panel.title}</h3>
+                <p className="meta">{panel.context}</p>
                 <p>{panel.text}</p>
               </article>
             ))}
