@@ -64,7 +64,7 @@ function engineeringSections(): string[] {
     ...caseStudies.flatMap((study) => [
       `### ${heading(study.title)}`,
       "",
-      study.eyebrow,
+      study.context,
       "",
       `Technologies: ${study.tags.join(", ")}.`,
       "",
@@ -79,7 +79,7 @@ function executiveSections(): string[] {
   return [
     `## ${heading(executive.milestonesTitle)}`,
     "",
-    executive.milestonesEyebrow,
+    executive.milestonesContext,
     "",
     ...executive.milestones.map((milestone, index) => `${index + 1}. **${milestone.title}** ${milestone.text}`),
     "",
@@ -89,7 +89,7 @@ function executiveSections(): string[] {
     "",
     `## ${heading(executive.aiTitle)}`,
     "",
-    ...executive.aiPanels.map((panel) => `- **${panel.title}** (${panel.eyebrow}) ${panel.text}`),
+    ...executive.aiPanels.map((panel) => `- **${panel.title}** (${panel.context}) ${panel.text}`),
     `- **${executive.techNote.label}.** ${executive.techNote.text}`,
     "",
   ];

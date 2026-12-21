@@ -109,18 +109,15 @@ export function CvLink({
 
 export function SectionHead({
   id,
-  eyebrow,
   title,
   text,
 }: {
   id: string;
-  eyebrow: string;
   title: string;
   text?: string;
 }) {
   return (
     <div className="section-head">
-      <p className="eyebrow">{eyebrow}</p>
       <h2 id={id}>{title}</h2>
       {text ? <p>{text}</p> : null}
     </div>
@@ -149,7 +146,6 @@ export function ProfileHero({ profile }: { profile: Profile }) {
     <section className="hero" aria-labelledby="page-title">
       <div className="wrap">
         <div>
-          <p className="eyebrow">{profile.name} profile</p>
           <h1 id="page-title">{profile.headline}</h1>
           <p className="sub">{profile.intro}</p>
           <div className="actions">
@@ -162,7 +158,6 @@ export function ProfileHero({ profile }: { profile: Profile }) {
           </div>
         </div>
         <aside className="cv-card" aria-label={profile.cv.label}>
-          <p className="eyebrow">Curriculum vitae</p>
           <h2>{profile.cv.label}.</h2>
           <p>{cvDetails(profile.cv)}</p>
           <CvLink className="btn" cv={profile.cv}>
@@ -181,11 +176,7 @@ export function Skills({ profile }: { profile: ProfileId }) {
   return (
     <section className="section" aria-labelledby="skills-title">
       <div className="wrap">
-        <SectionHead
-          id="skills-title"
-          eyebrow={profile === "engineering" ? "Technical skills" : "Core skills"}
-          title={skillsTitle[profile]}
-        />
+        <SectionHead id="skills-title" title={skillsTitle[profile]} />
         <div className="skills">
           {skills[profile].map((group) => (
             <div key={group.label} className="skill-row">
@@ -207,7 +198,7 @@ export function Career({ profile }: { profile: ProfileId }) {
   return (
     <section className="section" aria-labelledby="career-title">
       <div className="wrap">
-        <SectionHead id="career-title" eyebrow="Career" title={careerTitle} />
+        <SectionHead id="career-title" title={careerTitle} />
         <ol className="career">
           {rolesFor(profile).map((role) => (
             <li key={role.id} className="career-row">

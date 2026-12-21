@@ -152,7 +152,7 @@ export const profiles: Record<ProfileId, Profile> = {
 export const profileList: Profile[] = [profiles.engineering, profiles.executive];
 
 export const home = {
-  eyebrow: `${person.name} · ${person.location}`,
+  location: `Based in ${person.location}`,
   headline: "I build software that businesses run on. I have run the business too.",
   intro:
     "AI engineer and software architect, and former Managing Director of TESLA Forecasting's Asia-Pacific business. Pick the profile that matches the role you are hiring for.",
@@ -184,7 +184,7 @@ export type FlowStep = { title: string; detail: string; emphasis?: "key" | "outc
 
 export type CaseStudy = {
   id: string;
-  eyebrow: string;
+  context: string;
   title: string;
   tags: string[];
   flow?: { label: string; steps: FlowStep[]; alternative: FlowStep; note: string };
@@ -197,7 +197,7 @@ export const caseStudiesTitle = "Three systems, start to finish.";
 export const caseStudies: CaseStudy[] = [
   {
     id: "ap-agent",
-    eyebrow: "AI New Zealand · Technical Lead · Oct – Nov 2026",
+    context: "AI New Zealand · Technical Lead · Oct – Nov 2026",
     title: "Accounts payable AI agent.",
     tags: [
       "Python",
@@ -246,7 +246,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "marketplace",
-    eyebrow: "Advisor to the CEO and Technical Lead · Oct 2026 – present",
+    context: "Advisor to the CEO and Technical Lead · Oct 2026 – present",
     title: "An art marketplace, built in less than two months.",
     tags: [
       "TypeScript",
@@ -283,7 +283,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "forecasting",
-    eyebrow: "Yes Energy · Distinguished Engineer · May 2024 – Aug 2026",
+    context: "Yes Energy · Distinguished Engineer · May 2024 – Aug 2026",
     title: "Forecasting services that analysts run themselves.",
     tags: ["Microservices", "Performance", "Azure DevOps", "Vector search", "RAG"],
     sections: [
@@ -508,7 +508,7 @@ export function rolesFor(profile: ProfileId): Role[] {
 }
 
 export const executive = {
-  milestonesEyebrow: "TESLA Asia Pacific, 2010 – 2024",
+  milestonesContext: "TESLA Asia Pacific, 2010 – 2024",
   milestonesTitle: "Building the business.",
   milestones: [
     {
@@ -554,12 +554,12 @@ export const executive = {
   aiTitle: "AI advice backed by delivery.",
   aiPanels: [
     {
-      eyebrow: "Yes Energy · 2024 – 2026",
+      context: "Yes Energy · 2024 – 2026",
       title: "Adoption that reached every engineer.",
       text: "Achieved 100% adoption of AI-assisted development across forecasting engineering teams in Asia-Pacific and the US through workshops, coaching and practical guidance.",
     },
     {
-      eyebrow: "Independent work · 2026 – present",
+      context: "Independent work · 2026 – present",
       title: "Product and commercial leadership.",
       text: "Advise the CEO of a startup building an AI-enabled art marketplace, and lead its platform and product. As an independent contractor with AI New Zealand, led delivery of an AI inbox agent for a food exporter processing about 20,000 supplier invoices a year.",
     },

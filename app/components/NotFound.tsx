@@ -13,7 +13,6 @@ export function NotFound({
     <section className="hero hero--plain">
       <div className="wrap">
         <div>
-          <p className="eyebrow">Tony Baker</p>
           <h1>{title}</h1>
           <p className="sub">{text}</p>
           <div className="actions">
