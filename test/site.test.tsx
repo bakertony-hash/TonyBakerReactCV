@@ -162,6 +162,18 @@ describe("profile content", () => {
     }
   });
 
+  it("counts up quantities, but not values such as \"7 figures\" and \"<1 min\"", () => {
+    const still = ["/engineering", "/executive"].flatMap((path) => {
+      const { container, unmount } = renderSite(path);
+      const values = [...container.querySelectorAll(".stat-num:not([data-count])")].map(
+        (figure) => figure.textContent,
+      );
+      unmount();
+      return values;
+    });
+    expect(still).toEqual(["<1 min", "7 figures"]);
+  });
+
   it("shows the business milestones in order on the executive profile", () => {
     renderSite("/executive");
 

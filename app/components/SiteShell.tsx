@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { contact, person, profileList, site } from "../content/cv";
 import { ArrowIcon, CvLink, LinkedInIcon, MailIcon, PhoneIcon } from "./parts";
@@ -9,6 +9,17 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const current = profileList.find((profile) => pathname.startsWith(profile.path));
   const phoneHref = `tel:${person.phone.replace(/\s/g, "")}`;
   const linkedinHref = `https://${person.linkedin}`;
+
+  // The stylesheet scrolls smoothly, which suits links within a page. A new page should open where it
+  // belongs at once, as a full load does, rather than glide there from the last page's position.
+  // React Router scrolls in the same commit, so the setting is only needed until that has finished.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    // Reading the style applies it. Chrome skips that step when it scrolls to the top.
+    void getComputedStyle(root).scrollBehavior;
+    queueMicrotask(() => root.style.removeProperty("scroll-behavior"));
+  }, [pathname]);
 
   return (
     <>
