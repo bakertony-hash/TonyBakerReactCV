@@ -26,6 +26,7 @@ app/
   meta.ts                Title, description, canonical link and link-preview tags
   structured-data.ts     schema.org data added to every page
   markdown.ts            Builds llms.txt and the Markdown copy of each profile
+  motion.js              Scroll motion: counting figures, joining lines, settling cards
   styles.css             The whole stylesheet
 public/                  CV PDFs, headshot, link-preview images, favicon, sitemap
 scripts/
@@ -57,7 +58,7 @@ Requires Node 22.22 or later and pnpm.
 
 All wording changes are made in `app/content/cv.ts`.
 
-- **Figures.** Each figure is defined once in `facts`. A page shows a figure by listing its id in a `stats` group, so a corrected number changes everywhere at once.
+- **Figures.** Each figure is defined once in `facts`. A page shows a figure by listing its id in a `stats` group, so a corrected number changes everywhere at once. `counts` says whether the number counts up: see [Motion](#motion).
 - **Profiles.** `profiles` holds the headline, introduction, landing-page tab, figures and page description for each profile.
 - **Career.** `roles` holds each job once, with one summary line per profile. Set `only` to show a job on one profile only.
 - **Case studies, skills, milestones.** Each has its own list in the same file.
@@ -107,6 +108,7 @@ Run `python scripts/make-images.py` after you replace the headshot or change a p
 
 - **Tests (`test/site.test.tsx`).** Render each page and check what a visitor relies on: headlines, the profile switch, every CV link, contact details and the not-found page. An axe accessibility scan runs on each page.
 - **Content checks (`test/content.test.ts`).** CV files match their record, link-preview images exist, descriptions fit in a search result and titles follow house style.
+- **Motion checks (`test/motion.test.ts`).** Figures count once and keep their real text, lines join in order, and nothing moves with reduced motion.
 - **Discovery checks (`test/discovery.test.ts`).** The structured data names the right person, employers and profiles, and the text copies carry every figure, job and link.
 - **Build check (`scripts/check-build.mjs`).** Confirms every page was prerendered with a heading, title, canonical link and valid structured data, that the three text copies were built, that every local link resolves to a file, and that JavaScript and CSS stay inside the size budget (135 KB and 12 KB gzipped).
 
@@ -137,6 +139,27 @@ Before you merge to `main`, open the preview deployment and check the three page
 - Theme choice: the footer switch (`app/components/ThemeSwitch.tsx`) offers System, Light and Dark. System is the default and follows the device. A Light or Dark choice is saved in the browser's `localStorage` under `theme`, and a small script in `app/root.tsx` applies it before the page paints. Printing always uses the light theme.
 - Layout breakpoints: 900 px (narrow layout) and 560 px (two-row phone header), at the bottom of `app/styles.css`. On phones only the top header row (`.head-bar`) stays at the top of the screen; the profile buttons scroll away.
 - A new page: add it to `app/routes.ts`, to `prerender` in `react-router.config.ts`, to `public/sitemap.xml` and to the page list in `scripts/check-build.mjs`.
+
+## Motion
+
+`app/motion.js` plays each effect once per page view. The Motion block in `app/styles.css` draws it.
+
+| What | Effect |
+| --- | --- |
+| Headline figures with `counts: true` | Count up from zero over 1.4 seconds. |
+| Career timeline (`/`) and system diagram (`/engineering`) | The lines join up in order. The text stays still. |
+| Milestone numbers and AI panels (`/executive`), "How this site is built" (`/engineering`) | Rise 16 px and fade in. |
+
+Everything else stays still, including headings, paragraphs and case studies.
+
+- **Include or exclude a figure.** Set `counts` on the figure in `facts` in `app/content/cv.ts`. Leave it `false` for years, very small amounts and values where the digits are not a quantity, such as "7 figures".
+- **Add another element.** Add its selector to `KINDS` in `app/motion.js`, style its `[data-motion]` state in the Motion block and put `suppressHydrationWarning` on it. The script can set attributes before React hydrates.
+- **The finished page is always in the HTML.** The script sets an element back only while it is out of sight below the screen, or before the first paint. Nothing moves without JavaScript, in print or when the visitor's system asks for reduced motion.
+- **The script sets data attributes only.** React owns the text. While a figure counts, its real value stays in the page for screen readers, and CSS draws the count over it from `data-shown`.
+- **Figures on screen at load.** The profile pages load the script with `blocking="render"` (in `app/root.tsx`), which holds the first paint until it has run. In a browser without support for that, figures already on screen stay still instead of flashing.
+- **Moving between pages.** The script watches for new elements, so a page opened from a link plays too. `SiteShell` makes a new page open at its position at once. Without that, the smooth scrolling in the stylesheet would glide there from the last page's position.
+
+After a change, scroll each page at desktop and phone width, then again with reduced motion turned on.
 
 ## History
 

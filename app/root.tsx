@@ -11,17 +11,24 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 import type { Route } from "./+types/root";
 import { SiteShell } from "./components/SiteShell";
 import { NotFound } from "./components/NotFound";
 import { themeScript } from "./components/ThemeSwitch";
+import { profileList } from "./content/cv";
+import motionScript from "./motion.js?url&no-inline";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  // Profile pages open with figures on screen. Their first paint waits for the motion script, so a
+  // figure never shows its final value and then starts again from zero.
+  const figuresOnArrival = profileList.some((profile) => pathname.startsWith(profile.path));
   return (
     // The theme script below may set data-theme before React hydrates.
     <html lang="en-NZ" suppressHydrationWarning>
@@ -29,6 +36,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script defer blocking={figuresOnArrival ? "render" : undefined} src={motionScript} />
         <meta name="theme-color" content="#16302A" />
         <Meta />
         <Links />

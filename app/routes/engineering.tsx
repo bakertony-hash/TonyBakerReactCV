@@ -33,7 +33,7 @@ function Flow({ flow }: { flow: NonNullable<CaseStudy["flow"]> }) {
     <figure className="flow">
       <ol className="flow-steps" aria-label={flow.label}>
         {steps.map((step) => (
-          <li key={step.title}>
+          <li key={step.title} suppressHydrationWarning>
             <FlowBox step={step} />
           </li>
         ))}
@@ -97,7 +97,7 @@ export default function Engineering() {
           <SectionHead id="site-title" title={builtTitle} />
           <div className="built">
             {built.map((item) => (
-              <div key={item.title}>
+              <div key={item.title} suppressHydrationWarning>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </div>

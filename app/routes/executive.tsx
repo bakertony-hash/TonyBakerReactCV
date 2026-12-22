@@ -30,7 +30,7 @@ export default function Executive() {
           <ol className="steps">
             {executive.milestones.map((milestone, index) => (
               <li key={milestone.title}>
-                <span className="s-dot" aria-hidden="true">
+                <span className="s-dot" aria-hidden="true" suppressHydrationWarning>
                   {index + 1}
                 </span>
                 <div>
@@ -67,7 +67,7 @@ export default function Executive() {
           <SectionHead id="ai-title" title={executive.aiTitle} />
           <div className="cols">
             {executive.aiPanels.map((panel) => (
-              <article key={panel.title} className="panel">
+              <article key={panel.title} className="panel" suppressHydrationWarning>
                 <h3>{panel.title}</h3>
                 <p className="meta">{panel.context}</p>
                 <p>{panel.text}</p>

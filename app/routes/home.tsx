@@ -120,7 +120,7 @@ export default function Home() {
           <SectionHead id="glance-title" title={home.glanceTitle} />
           <ol className="glance">
             {home.glance.map((step) => (
-              <li key={step.years}>
+              <li key={step.years} suppressHydrationWarning>
                 <p className="yrs">{step.years}</p>
                 <p className="role">{step.role}</p>
                 <p className="org">{step.org}</p>

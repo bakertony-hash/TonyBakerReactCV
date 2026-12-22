@@ -131,7 +131,10 @@ export function Stats({ group, label }: { group: StatGroup; label: string }) {
         {group.facts.map((id) => (
           <div key={id} className="stat">
             <dt className="stat-label">{facts[id].label}</dt>
-            <dd className="stat-num">{facts[id].value}</dd>
+            {/* app/motion.js may set attributes before React hydrates, here and wherever this prop appears. */}
+            <dd className="stat-num" data-count={facts[id].counts || undefined} suppressHydrationWarning>
+              {facts[id].value}
+            </dd>
           </div>
         ))}
       </dl>

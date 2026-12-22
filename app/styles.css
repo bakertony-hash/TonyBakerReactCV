@@ -1304,6 +1304,94 @@ h2 {
   }
 }
 
+/* Motion. app/motion.js sets data-motion and data-shown, mostly on elements still below the screen.
+   Without the script, in print and with reduced motion, everything is simply in place. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Small cards and the milestone numbers settle. */
+  .steps .s-dot,
+  .panel,
+  .built > div {
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .steps .s-dot[data-motion],
+  .panel[data-motion]:not(:focus-within),
+  .built > div[data-motion]:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: none;
+  }
+
+  /* Lines join up in order. The dots, boxes and text never move. */
+  .glance > li::after,
+  .flow-steps > li::after {
+    --undrawn: scaleX(0);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .flow-steps > li::after {
+    transform-origin: 0 0;
+  }
+
+  .flow-steps > li[data-motion]::after {
+    transform: var(--undrawn);
+    transition: none;
+  }
+
+  /* The timeline is one border, so a cover in the page colour slides off each stretch of it. */
+  .glance > li::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0 auto;
+    height: 5px;
+    background: var(--paper);
+    transform: var(--undrawn);
+    transform-origin: 100% 100%;
+  }
+
+  .glance > li[data-motion]::after {
+    transform: none;
+    transition: none;
+  }
+
+  .glance > li::before {
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    .glance > li::after,
+    .flow-steps > li::after {
+      --undrawn: scaleY(0);
+    }
+
+    .glance > li::after {
+      inset: 0 auto 0 -4px;
+      width: 5px;
+      height: auto;
+    }
+  }
+
+  /* The real figure keeps its place, unseen, while the count is drawn over it.
+     Forced colours would show both, so there the figure stays still. */
+  @media (forced-colors: none) {
+    .stat-num[data-shown] {
+      position: relative;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-num[data-shown]::after {
+      content: attr(data-shown);
+      content: attr(data-shown) / "";
+      position: absolute;
+      left: 0;
+      white-space: nowrap;
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

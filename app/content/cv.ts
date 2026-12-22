@@ -28,41 +28,53 @@ export const person = {
     "Bachelor of Computing and Mathematical Sciences (First Class Honours), Computer Software Engineering, University of Waikato, 1999. Best Presentation Award in Computing and Mathematical Sciences, 1998.",
 };
 
-/** A number worth showing as a tile. Each is written once and referenced by id. */
-export type Fact = { value: string; label: string };
+/**
+ * A number worth showing as a tile. Each is written once and referenced by id.
+ * `counts` makes the number count up as it scrolls in. Turn it off for years, very small amounts
+ * and values where the digits are not a quantity, such as "7 figures".
+ */
+export type Fact = { value: string; label: string; counts: boolean };
 
 export const facts = {
   clients: {
     value: "41",
     label: "clients across six countries, grown from zero",
+    counts: true,
   },
   revenue: {
     value: "NZ$1.6M",
     label: "approximate annual recurring revenue by January 2024",
+    counts: true,
   },
   team: {
     value: "10",
     label: "people in a multidisciplinary team, every member retained over a decade",
+    counts: true,
   },
   transpower: {
     value: "7 figures",
     label: "five-year forecasting contract with Transpower, New Zealand's electricity system operator",
+    counts: false,
   },
   invoiceMatch: {
     value: "99.5%",
     label: "of an AI agent's proposed invoice forwards matched the finance team's filing decisions",
+    counts: true,
   },
   mcpTools: {
     value: "60+",
     label: "MCP tools that open an art marketplace to AI assistants",
+    counts: true,
   },
   ensembleTime: {
     value: "<1 min",
     label: "ensemble forecasting time, down from about 25 minutes",
+    counts: false,
   },
   aiAdoption: {
     value: "100%",
     label: "of forecasting engineers adopted AI-assisted development",
+    counts: true,
   },
 } satisfies Record<string, Fact>;
 
