@@ -1,6 +1,8 @@
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
 import "./styles.css";
+import interFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import displayFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 
 import { Analytics } from "@vercel/analytics/react";
 import type { ReactNode } from "react";
@@ -21,6 +23,14 @@ import { profileList } from "./content/cv";
 import motionScript from "./motion.js?url&no-inline";
 
 export const links: Route.LinksFunction = () => [
+  // The two fonts every page shows first. Without this they wait for the stylesheet to load.
+  ...[interFont, displayFont].map((href) => ({
+    rel: "preload",
+    href,
+    as: "font" as const,
+    type: "font/woff2",
+    crossOrigin: "anonymous" as const,
+  })),
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
 ];
 

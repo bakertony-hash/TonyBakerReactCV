@@ -75,6 +75,8 @@ def preview(filename: str, eyebrow: str, headline: str) -> None:
 
 square_headshot(540).save(PUBLIC / "tony-baker.jpg", quality=84, optimize=True)
 print("tony-baker.jpg")
+square_headshot(540).save(PUBLIC / "tony-baker.webp", quality=82, method=6)
+print("tony-baker.webp")
 preview("og-home.png", "Auckland, New Zealand", "AI engineer and technology leader.")
 preview("og-engineering.png", "AI Engineering profile", "AI engineer and software architect.")
 preview("og-executive.png", "Executive profile", "Managing director and technology leader.")

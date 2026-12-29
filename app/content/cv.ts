@@ -23,7 +23,9 @@ export const person = {
     "Tony Baker is an AI engineer and software architect in Auckland, New Zealand, and the former Managing Director of TESLA Forecasting's Asia-Pacific business.",
   /** Occupations for structured data: the current role first, then the executive one. */
   occupations: ["AI Engineer and Software Architect", "Managing Director"],
+  /** The JPEG is for structured data. The page shows the smaller WebP. */
   photo: "/tony-baker.jpg",
+  photoWebp: "/tony-baker.webp",
   education:
     "Bachelor of Computing and Mathematical Sciences (First Class Honours), Computer Software Engineering, University of Waikato, 1999. Best Presentation Award in Computing and Mathematical Sciences, 1998.",
 };
