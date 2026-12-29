@@ -96,7 +96,13 @@ export default function Home() {
             <p className="meta">{home.location}</p>
           </div>
           <div className="hero-art">
-            <img src={person.photo} alt={person.name} width="270" height="270" />
+            <img
+              src={person.photoWebp}
+              alt={person.name}
+              width="270"
+              height="270"
+              fetchPriority="high"
+            />
           </div>
         </div>
       </section>

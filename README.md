@@ -32,7 +32,7 @@ public/                  CV PDFs, headshot, link-preview images, favicon, sitema
 scripts/
   sync-cv.mjs            Copies the CVs from Dropbox into public/
   make-images.py         Builds the headshot and link-preview images
-  postbuild.mjs          Copies the not-found page to 404.html
+  postbuild.mjs          Adds the security policy to each page and copies the not-found page to 404.html
   check-build.mjs        Checks the build: pages, links and size budget
 test/                    Page behaviour, accessibility and content checks
 vercel.json              Hosting settings and redirects for old CV links
@@ -98,7 +98,7 @@ The public file names are `/Tony-Baker-CV-AI-Engineering.pdf` and `/Tony-Baker-C
 
 ## Update the images
 
-`scripts/make-images.py` builds `public/tony-baker.jpg` and the three link-preview images (`og-*.png`) from `scripts/assets/tony-baker-headshot.png`. It needs Python with Pillow and reads Arial from `C:/Windows/Fonts`.
+`scripts/make-images.py` builds the headshot (`public/tony-baker.webp` for the page, `public/tony-baker.jpg` for structured data) and the three link-preview images (`og-*.png`) from `scripts/assets/tony-baker-headshot.png`. It needs Python with Pillow and reads Arial from `C:/Windows/Fonts`.
 
 Run `python scripts/make-images.py` after you replace the headshot or change a profile headline. The headlines on the preview images are set at the bottom of the script.
 
@@ -110,7 +110,7 @@ Run `python scripts/make-images.py` after you replace the headshot or change a p
 - **Content checks (`test/content.test.ts`).** CV files match their record, link-preview images exist, descriptions fit in a search result and titles follow house style.
 - **Motion checks (`test/motion.test.ts`).** Figures count once and keep their real text, lines join in order, and nothing moves with reduced motion.
 - **Discovery checks (`test/discovery.test.ts`).** The structured data names the right person, employers and profiles, and the text copies carry every figure, job and link.
-- **Build check (`scripts/check-build.mjs`).** Confirms every page was prerendered with a heading, title, canonical link and valid structured data, that the three text copies were built, that every local link resolves to a file, and that JavaScript and CSS stay inside the size budget (135 KB and 12 KB gzipped).
+- **Build check (`scripts/check-build.mjs`).** Confirms every page was prerendered with a heading, title, canonical link and valid structured data, that the three text copies were built, that every local link resolves to a file, that the security policy allows every inline script, and that JavaScript and CSS stay inside the size budget (135 KB and 12 KB gzipped).
 
 The axe scan in the tests cannot measure colour contrast, because the test environment does not render. If you change colours or put text on a new background, check contrast in a browser, in both themes.
 
@@ -125,6 +125,9 @@ The site is hosted on Vercel. Pushing to `main` deploys to production. Pushing a
 - `/Tony_Baker_AI_Business_Adviser_CV.pdf` redirects to `/executive`. That CV is retired.
 - Files under `/assets/` are cached for a year. Their names change when their content changes.
 - `.md` files and `/llms.txt` are served as UTF-8 text.
+- Every response carries security headers: no framing, no content-type guessing, HTTPS only, and no camera, microphone or location access.
+
+Each page also carries a Content-Security-Policy in a `<meta>` tag. `scripts/postbuild.mjs` writes it, because it lists a hash of each inline script and those change with every build. Scripts, styles, fonts and images load only from this site. To use another origin, add it to the policy in that file. The policy also blocks the Vercel toolbar on preview deployments, which is expected.
 
 Vercel serves `build/client/404.html` for unknown addresses.
 
@@ -137,7 +140,8 @@ Before you merge to `main`, open the preview deployment and check the three page
 - Colours and fonts: the tokens at the top of `app/styles.css`. The Grounded system fixes these. Lime is used only on forest backgrounds or as a shape, never as text on white.
 - Light and dark themes: each theme-dependent token is a `light-dark(light, dark)` pair, so a colour change is made once, in the token. Use `--accent` for small accent text and icons, and `--primary` with `--on-primary` for buttons and selected states. `--forest`, `--green` and `--lime` are the same in both themes.
 - Theme choice: the footer switch (`app/components/ThemeSwitch.tsx`) offers System, Light and Dark. System is the default and follows the device. A Light or Dark choice is saved in the browser's `localStorage` under `theme`, and a small script in `app/root.tsx` applies it before the page paints. Printing always uses the light theme.
-- Layout breakpoints: 900 px (narrow layout) and 560 px (two-row phone header), at the bottom of `app/styles.css`. On phones only the top header row (`.head-bar`) stays at the top of the screen; the profile buttons scroll away.
+- Text size: use `rem` for font sizes, never `px`, so text follows the visitor's browser setting.
+- Layout breakpoints: 56.25em (900 px, narrow layout) and 35em (560 px, two-row phone header), at the bottom of `app/styles.css`. They are in `em` so that large text gets the narrow layout sooner. On phones only the top header row (`.head-bar`) stays at the top of the screen; the profile buttons scroll away.
 - A new page: add it to `app/routes.ts`, to `prerender` in `react-router.config.ts`, to `public/sitemap.xml` and to the page list in `scripts/check-build.mjs`.
 
 ## Motion

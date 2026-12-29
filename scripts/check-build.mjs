@@ -4,7 +4,9 @@
 //   3. Every page carries structured data that parses and names a person.
 //   4. The plain-text copies for AI tools exist (llms.txt and the Markdown profiles),
 //      and every sitemap entry has a date.
-//   5. JavaScript and CSS stay inside the size budget.
+//   5. Every page carries a security policy that allows each of its inline scripts.
+//   6. JavaScript and CSS stay inside the size budget.
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -46,6 +48,13 @@ for (const [page, requiredLinks] of Object.entries(pages)) {
     } catch {
       fail(`${page}: structured data is missing or is not valid JSON`);
     }
+  }
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)?.[1] ?? "";
+  if (!policy.includes("script-src 'self'")) fail(`${page}: no security policy`);
+  for (const [, attributes, code] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/\ssrc=|ld\+json/.test(attributes)) continue;
+    const hash = createHash("sha256").update(code).digest("base64");
+    if (!policy.includes(`'sha256-${hash}'`)) fail(`${page}: the security policy blocks an inline script`);
   }
   const local = [...html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)].map((match) => match[1]);
   for (const url of new Set(local)) {
